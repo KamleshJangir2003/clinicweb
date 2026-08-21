@@ -257,7 +257,7 @@ section{position:relative;}
 .reviews-sec{background:var(--ivory);padding:80px 24px;}
 .reviews-grid{position:relative;overflow:hidden;max-width:1180px;margin:0 auto;}
 .reviews-track{display:flex;gap:20px;transition:transform .5s ease;will-change:transform;}
-.review-card{background:#fff;border-radius:20px;padding:24px 22px;border:1px solid rgba(14,61,58,.08);box-shadow:0 4px 16px rgba(0,0,0,.05);display:flex;flex-direction:column;gap:12px;min-width:340px;flex:none;}
+.review-card{background:#fff;border-radius:20px;padding:24px 22px;border:1px solid rgba(14,61,58,.08);box-shadow:0 4px 16px rgba(0,0,0,.05);display:flex;flex-direction:column;gap:12px;flex:none;}
 .review-top{display:flex;align-items:center;gap:12px;}
 .review-avatar{width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,var(--teal-800),var(--teal-700));display:flex;align-items:center;justify-content:center;font-family:'Fraunces',serif;font-size:1.1rem;color:var(--gold-300);font-weight:700;flex:none;}
 .review-name{font-family:'Manrope',sans-serif;font-weight:700;font-size:.9rem;color:var(--teal-900);}
@@ -273,7 +273,7 @@ section{position:relative;}
 .reviews-nav{display:flex;justify-content:center;gap:12px;margin-top:28px;}
 .rev-btn{width:40px;height:40px;border-radius:50%;border:2px solid var(--teal-800);background:#fff;color:var(--teal-800);font-size:1.1rem;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .18s;}
 .rev-btn:hover{background:var(--teal-800);color:#fff;}
-@media(max-width:560px){.review-card{min-width:280px;}.reviews-rating-bar{gap:16px;padding:20px;}.rating-source{margin-left:0;}}
+@media(max-width:560px){.reviews-rating-bar{gap:16px;padding:20px;}.rating-source{margin-left:0;}}
 
 /* ===== SERVICE MODAL ===== */
 .svc-modal-overlay{position:fixed;inset:0;background:rgba(8,38,35,.72);z-index:1000;display:flex;align-items:center;justify-content:center;padding:16px;opacity:0;pointer-events:none;transition:opacity .28s ease;}
@@ -929,31 +929,45 @@ section{position:relative;}
 <script>
 (function(){
   const track = document.getElementById('reviewsTrack');
-  // Clone all cards for infinite loop
-  Array.from(track.children).forEach(c => track.appendChild(c.cloneNode(true)));
-  let revIdx = 0;
+  const wrapper = track.parentElement;
   const gap = 20;
+
   function getVisible(){return window.innerWidth<=560?1:window.innerWidth<=900?2:3;}
+
+  function setCardWidths(){
+    const v = getVisible();
+    const w = (wrapper.offsetWidth - gap*(v-1)) / v;
+    Array.from(track.children).forEach(c => c.style.width = w+'px');
+  }
+
+  // Clone for infinite loop
+  Array.from(track.children).forEach(c => track.appendChild(c.cloneNode(true)));
+  setCardWidths();
+
+  let revIdx = 0;
+  const origCount = track.children.length / 2;
+
   function cardW(){return track.children[0].offsetWidth + gap;}
+
   function go(idx, animate){
     track.style.transition = animate===false ? 'none' : 'transform .5s ease';
     track.style.transform = `translateX(-${idx * cardW()}px)`;
   }
+
   function moveReviews(dir){
-    const total = track.children.length;
     revIdx += dir;
     go(revIdx, true);
-    // If gone past cloned end, jump back silently
-    const orig = total / 2;
-    if(revIdx >= total - getVisible()){
-      setTimeout(()=>{ revIdx = 0; go(0, false); }, 500);
+    if(revIdx >= origCount){
+      setTimeout(()=>{ revIdx=0; go(0,false); }, 520);
     } else if(revIdx < 0){
-      revIdx = orig - 1;
+      revIdx = origCount - 1;
       go(revIdx, false);
     }
   }
+
   window.moveReviews = moveReviews;
-  const timer = setInterval(()=> moveReviews(1), 3500);
+  setInterval(()=> moveReviews(1), 3500);
+  window.addEventListener('resize', ()=>{ setCardWidths(); go(revIdx, false); });
 })();
 </script>
 <script src="services-modal.js"></script>
