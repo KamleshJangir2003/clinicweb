@@ -253,6 +253,28 @@ section{position:relative;}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;}}
 
+/* REVIEWS */
+.reviews-sec{background:var(--ivory);padding:80px 24px;}
+.reviews-grid{position:relative;overflow:hidden;max-width:1180px;margin:0 auto;}
+.reviews-track{display:flex;gap:20px;transition:transform .5s ease;will-change:transform;}
+.review-card{background:#fff;border-radius:20px;padding:24px 22px;border:1px solid rgba(14,61,58,.08);box-shadow:0 4px 16px rgba(0,0,0,.05);display:flex;flex-direction:column;gap:12px;min-width:340px;flex:none;}
+.review-top{display:flex;align-items:center;gap:12px;}
+.review-avatar{width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,var(--teal-800),var(--teal-700));display:flex;align-items:center;justify-content:center;font-family:'Fraunces',serif;font-size:1.1rem;color:var(--gold-300);font-weight:700;flex:none;}
+.review-name{font-family:'Manrope',sans-serif;font-weight:700;font-size:.9rem;color:var(--teal-900);}
+.review-date{font-size:.72rem;color:var(--ink-soft);margin-top:2px;}
+.review-stars{color:#F5A623;font-size:.9rem;letter-spacing:1px;}
+.review-text{font-size:.88rem;color:var(--ink-soft);line-height:1.7;flex:1;}
+.review-badge{display:inline-flex;align-items:center;gap:5px;font-family:'Manrope',sans-serif;font-size:.68rem;font-weight:700;color:var(--teal-700);background:var(--blue-light);padding:4px 10px;border-radius:999px;width:fit-content;}
+.reviews-rating-bar{max-width:1180px;margin:0 auto 40px;background:var(--teal-900);border-radius:20px;padding:28px 36px;display:flex;align-items:center;gap:40px;flex-wrap:wrap;}
+.rating-big{font-family:'Fraunces',serif;font-size:3.5rem;color:var(--gold-300);line-height:1;}
+.rating-info .stars{color:#F5A623;font-size:1.1rem;letter-spacing:2px;}
+.rating-info p{color:rgba(250,246,236,.65);font-size:.8rem;margin-top:4px;font-family:'Manrope',sans-serif;}
+.rating-source{margin-left:auto;display:flex;align-items:center;gap:8px;color:rgba(250,246,236,.7);font-family:'Manrope',sans-serif;font-size:.82rem;}
+.reviews-nav{display:flex;justify-content:center;gap:12px;margin-top:28px;}
+.rev-btn{width:40px;height:40px;border-radius:50%;border:2px solid var(--teal-800);background:#fff;color:var(--teal-800);font-size:1.1rem;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .18s;}
+.rev-btn:hover{background:var(--teal-800);color:#fff;}
+@media(max-width:560px){.review-card{min-width:280px;}.reviews-rating-bar{gap:16px;padding:20px;}.rating-source{margin-left:0;}}
+
 /* ===== SERVICE MODAL ===== */
 .svc-modal-overlay{position:fixed;inset:0;background:rgba(8,38,35,.72);z-index:1000;display:flex;align-items:center;justify-content:center;padding:16px;opacity:0;pointer-events:none;transition:opacity .28s ease;}
 .svc-modal-overlay.open{opacity:1;pointer-events:all;}
@@ -691,6 +713,91 @@ section{position:relative;}
   </div>
 </section>
 
+<!-- REVIEWS -->
+<section class="reviews-sec" id="reviews">
+  <div class="inner">
+    <div class="section-head">
+      <span class="eyebrow">मरीज़ों की राय</span>
+      <h2>हमारे मरीज़ क्या कहते हैं</h2>
+      <p>नीम का थाना के असली मरीज़ों के Google Reviews</p>
+    </div>
+    <div class="reviews-rating-bar">
+      <div class="rating-big">4.9</div>
+      <div class="rating-info">
+        <div class="stars">★★★★★</div>
+      <p>100+ Google Reviews · नीम का थाना</p>
+      </div>
+      <div class="rating-source">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="#E8C77A" stroke-width="1.4"/><path d="M12 8v4l3 2" stroke="#E8C77A" stroke-width="1.4" stroke-linecap="round"/></svg>
+        सभी reviews हाल के 2 हफ्तों में
+      </div>
+    </div>
+    <div class="reviews-grid">
+      <div class="reviews-track" id="reviewsTrack">      <div class="review-card">
+        <div class="review-top"><div class="review-avatar">B</div><div><div class="review-name">Banwari Yadav</div><div class="review-date">2 हफ्ते पहले</div></div></div>
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">Dr Saab ka aur staff ka behaviour and treatment 10/10 painless treatment. Ye new location pahle wali se achhi aur badiya hai — spacious and parking ke liye achha space hai. Near mein Santoshi Mata Mandir, Shiv ji ka mandir, khel maidan.</p>
+        <span class="review-badge">✅ Google Review</span>
+      </div>
+      <div class="review-card">
+        <div class="review-top"><div class="review-avatar">A</div><div><div class="review-name">Ashok Lamba</div><div class="review-date">2 दिन पहले</div></div></div>
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">Painless surgery — better than anyone.</p>
+        <span class="review-badge">✅ Google Review</span>
+      </div>
+      <div class="review-card">
+        <div class="review-top"><div class="review-avatar">S</div><div><div class="review-name">Suman Yadav</div><div class="review-date">3 दिन पहले</div></div></div>
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">Best dental hospital.</p>
+        <span class="review-badge">✅ Google Review</span>
+      </div>
+      <div class="review-card">
+        <div class="review-top"><div class="review-avatar">V</div><div><div class="review-name">Vikram Singh</div><div class="review-date">3 दिन पहले</div></div></div>
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">बहुत शानदार।</p>
+        <span class="review-badge">✅ Google Review</span>
+      </div>
+      <div class="review-card">
+        <div class="review-top"><div class="review-avatar">L</div><div><div class="review-name">La Dumoliya</div><div class="review-date">5 दिन पहले</div></div></div>
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">Painless treatment. Thank you doctor.</p>
+        <span class="review-badge">✅ Google Review</span>
+      </div>
+      <div class="review-card">
+        <div class="review-top"><div class="review-avatar">M</div><div><div class="review-name">Mohit Jangir</div><div class="review-date">6 दिन पहले</div></div></div>
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">Best teeth removal and replacement.</p>
+        <span class="review-badge">✅ Google Review</span>
+      </div>
+      <div class="review-card">
+        <div class="review-top"><div class="review-avatar">M</div><div><div class="review-name">Mahipal Lochib</div><div class="review-date">1 हफ्ते पहले</div></div></div>
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">Rajasthan Dental Clinic — Dr. KK Yadav, Dr. Sonia Yadav. Mai 15 saal se jaanta hu — best treatment hai।</p>
+        <span class="review-badge">✅ Google Review</span>
+      </div>
+      <div class="review-card">
+        <div class="review-top"><div class="review-avatar">R</div><div><div class="review-name">Ramotar Yadav</div><div class="review-date">1 हफ्ते पहले</div></div></div>
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">Best dental clinic in the world. Ab Santoshi Mata Mandir ke paas hai — High School ke saamne।</p>
+        <span class="review-badge">✅ Google Review</span>
+      </div>
+      <div class="review-card">
+        <div class="review-top"><div class="review-avatar">R</div><div><div class="review-name">Rakesh Kumawat</div><div class="review-date">1 हफ्ते पहले</div></div></div>
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">Dr. KK Yadav — best dentist in treatment and behaviour. Ab High School Stadium ke saamne, Santoshi Mata Mandir ke paas, Main Road pe।</p>
+        <span class="review-badge">✅ Google Review</span>
+      </div>
+      </div>
+    </div>
+    <div class="reviews-nav">
+      <button class="rev-btn" onclick="moveReviews(-1)">&#8592;</button>
+      <button class="rev-btn" onclick="moveReviews(1)">&#8594;</button>
+    </div>
+      <a class="btn btn-teal" href="https://www.google.com/maps/search/?api=1&query=Rajasthan+Dental+Hospital+Neem+Ka+Thana" target="_blank" rel="noopener">⭐ सभी Google Reviews देखें →</a>
+    </div>
+  </div>
+</section>
+
 <!-- CONTACT -->
 <section class="contact-sec" id="contact">
   <div class="contact-inner">
@@ -819,6 +926,36 @@ section{position:relative;}
   </div>
 </div>
 
+<script>
+(function(){
+  const track = document.getElementById('reviewsTrack');
+  // Clone all cards for infinite loop
+  Array.from(track.children).forEach(c => track.appendChild(c.cloneNode(true)));
+  let revIdx = 0;
+  const gap = 20;
+  function getVisible(){return window.innerWidth<=560?1:window.innerWidth<=900?2:3;}
+  function cardW(){return track.children[0].offsetWidth + gap;}
+  function go(idx, animate){
+    track.style.transition = animate===false ? 'none' : 'transform .5s ease';
+    track.style.transform = `translateX(-${idx * cardW()}px)`;
+  }
+  function moveReviews(dir){
+    const total = track.children.length;
+    revIdx += dir;
+    go(revIdx, true);
+    // If gone past cloned end, jump back silently
+    const orig = total / 2;
+    if(revIdx >= total - getVisible()){
+      setTimeout(()=>{ revIdx = 0; go(0, false); }, 500);
+    } else if(revIdx < 0){
+      revIdx = orig - 1;
+      go(revIdx, false);
+    }
+  }
+  window.moveReviews = moveReviews;
+  const timer = setInterval(()=> moveReviews(1), 3500);
+})();
+</script>
 <script src="services-modal.js"></script>
 </body>
 </html>
