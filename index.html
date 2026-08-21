@@ -7,615 +7,309 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,72,500;0,72,600;1,72,500&family=Noto+Serif+Devanagari:wght@500;600;700&family=Hind:wght@400;500;600;700&family=Manrope:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
-  :root{
-    --ivory:#FAF6EC;
-    --ivory-2:#F1EADA;
-    --teal-900:#082623;
-    --teal-800:#0E3D3A;
-    --teal-700:#154F4A;
-    --gold-500:#C9973F;
-    --gold-300:#E8C77A;
-    --gold-100:#F6E6BF;
-    --maroon:#7A2331;
-    --ink:#1F2622;
-    --ink-soft:#4A5450;
-    --radius-lg: 28px;
-  }
+:root{
+  --ivory:#FAF6EC; --ivory-2:#F1EADA;
+  --teal-900:#082623; --teal-800:#0E3D3A; --teal-700:#154F4A;
+  --gold-500:#C9973F; --gold-300:#E8C77A; --gold-100:#F6E6BF;
+  --maroon:#7A2331; --ink:#1F2622; --ink-soft:#4A5450;
+  --blue:#1a5f7a; --blue-light:#e8f4f8;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{background:#fff;color:var(--ink);font-family:'Hind','Noto Serif Devanagari',sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden;}
+h1,h2,h3{font-family:'Fraunces','Noto Serif Devanagari',serif;font-weight:600;letter-spacing:-0.01em;color:var(--teal-900);}
+.eyebrow{font-family:'Manrope',sans-serif;font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:.72rem;}
+a{color:inherit;text-decoration:none;}
+img{max-width:100%;display:block;}
+section{position:relative;}
 
-  *{box-sizing:border-box; margin:0; padding:0;}
+/* TOPBAR */
+.topbar{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-bottom:1px solid rgba(14,61,58,.1);box-shadow:0 2px 12px rgba(0,0,0,.06);}
+.topbar-inner{max-width:1180px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:14px 24px;}
+.nav-links{display:flex;align-items:center;gap:28px;list-style:none;}
+.nav-links a{font-family:'Manrope',sans-serif;font-weight:600;font-size:.88rem;color:var(--teal-900);letter-spacing:.04em;transition:color .18s;}
+.nav-links a:hover{color:var(--gold-500);}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none;padding:4px;}
+.hamburger span{display:block;width:24px;height:2px;background:var(--teal-900);border-radius:2px;}
+.mobile-nav{display:none;flex-direction:column;background:rgba(255,255,255,.98);border-top:1px solid rgba(14,61,58,.1);padding:12px 24px 20px;}
+.mobile-nav.open{display:flex;}
+.mobile-nav a{font-family:'Manrope',sans-serif;font-weight:600;font-size:.95rem;color:var(--teal-900);padding:12px 0;border-bottom:1px solid rgba(14,61,58,.07);}
+.brand{display:flex;align-items:center;gap:10px;}
+.brand-mark{width:36px;height:36px;flex:none;}
+.brand-name{font-family:'Fraunces','Noto Serif Devanagari',serif;font-weight:600;font-size:1.1rem;color:var(--teal-900);line-height:1.1;}
+.brand-name span{display:block;font-family:'Manrope',sans-serif;font-size:.6rem;letter-spacing:.12em;color:var(--gold-500);font-weight:700;text-transform:uppercase;}
 
-  html{scroll-behavior:smooth;}
+/* BUTTONS */
+.btn{display:inline-flex;align-items:center;gap:8px;font-family:'Manrope',sans-serif;font-weight:700;font-size:.92rem;padding:12px 24px;border-radius:999px;transition:transform .18s,box-shadow .18s;cursor:pointer;border:none;}
+.btn:hover{transform:translateY(-2px);}
+.btn-gold{background:linear-gradient(135deg,var(--gold-300),var(--gold-500));color:var(--teal-900);box-shadow:0 8px 20px rgba(201,151,63,.35);}
+.btn-outline{border:2px solid var(--teal-800);color:var(--teal-800);background:transparent;}
+.btn-outline:hover{background:var(--teal-800);color:#fff;}
+.btn-ghost-ivory{border:1.5px solid rgba(250,246,236,.5);color:var(--ivory);background:transparent;}
+.btn-teal{background:var(--teal-800);color:#fff;box-shadow:0 8px 20px rgba(14,61,58,.3);}
+.topbar-btn-hide{display:inline-flex;}
 
-  body{
-    background:var(--ivory);
-    color:var(--ink);
-    font-family:'Hind','Noto Serif Devanagari',sans-serif;
-    -webkit-font-smoothing:antialiased;
-    overflow-x:hidden;
-  }
+/* HERO */
+.hero{background:linear-gradient(135deg,#f0f9ff 0%,#e8f4f8 40%,var(--ivory) 100%);padding:60px 24px 0;}
+.hero-inner{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center;padding-bottom:60px;}
+.chip{display:inline-flex;align-items:center;gap:8px;background:var(--teal-800);color:var(--gold-300);padding:8px 16px;border-radius:999px;margin-bottom:20px;}
+.chip .dot{width:7px;height:7px;border-radius:50%;background:var(--gold-300);animation:pulse 1.8s infinite;}
+@keyframes pulse{0%,100%{opacity:1;}50%{opacity:.35;}}
+.hero h1{font-size:clamp(2rem,4vw,3.2rem);line-height:1.15;margin-bottom:8px;color:var(--teal-900);}
+.hero h1 em{font-style:italic;color:var(--maroon);}
+.hero .sub-h{font-family:'Manrope',sans-serif;font-size:1rem;color:var(--blue);font-weight:600;margin-bottom:16px;letter-spacing:.02em;}
+.hero p.lede{font-size:1rem;line-height:1.8;color:var(--ink-soft);max-width:48ch;margin-bottom:28px;}
+.hero-ctas{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:36px;}
+.hero-stats{display:flex;gap:32px;flex-wrap:wrap;}
+.hero-stat b{font-family:'Fraunces',serif;font-size:1.6rem;color:var(--teal-900);display:block;}
+.hero-stat span{font-family:'Manrope',sans-serif;font-size:.75rem;color:var(--ink-soft);}
 
-  h1,h2,h3,.display{
-    font-family:'Fraunces','Noto Serif Devanagari',serif;
-    font-weight:600;
-    letter-spacing:-0.01em;
-    color:var(--teal-900);
-  }
+/* SLIDER */
+.arch{width:100%;height:340px;position:relative;overflow:hidden;border-radius:20px;background:#e8f4f8;box-shadow:0 24px 56px -16px rgba(8,38,35,.22);border:3px solid var(--gold-300);}
+.dental-slider{width:100%;height:100%;position:relative;}
+.dental-slider img{position:absolute;width:100%;height:100%;object-fit:contain;object-position:center;top:0;left:0;opacity:0;transition:opacity .8s ease-in-out;}
+.dental-slider img.active{opacity:1;}
 
-  .eyebrow{
-    font-family:'Manrope',sans-serif;
-    font-weight:700;
-    letter-spacing:.14em;
-    text-transform:uppercase;
-    font-size:.72rem;
-  }
+/* SECTION COMMON */
+.sec{padding:80px 24px;}
+.sec-alt{background:var(--blue-light);}
+.sec-dark{background:var(--teal-900);color:var(--ivory);}
+.sec-gold{background:var(--gold-100);}
+.section-head{max-width:640px;margin:0 auto 48px;text-align:center;}
+.section-head .eyebrow{color:var(--maroon);display:block;margin-bottom:10px;}
+.section-head h2{font-size:clamp(1.6rem,3vw,2.3rem);}
+.section-head p{color:var(--ink-soft);margin-top:12px;font-size:.97rem;line-height:1.7;}
+.inner{max-width:1180px;margin:0 auto;}
 
-  a{color:inherit; text-decoration:none;}
-  img{max-width:100%; display:block;}
-  section{position:relative;}
+/* SERVICES */
+.services-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:18px;}
+.svc-card{background:#fff;border-radius:18px;padding:24px 18px;border:1px solid rgba(14,61,58,.08);box-shadow:0 4px 16px rgba(0,0,0,.05);transition:transform .22s,box-shadow .22s;text-align:center;}
+.svc-card:hover{transform:translateY(-5px);box-shadow:0 16px 32px rgba(14,61,58,.12);}
+.svc-icon{width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,var(--blue-light),#c8e6f5);display:flex;align-items:center;justify-content:center;margin:0 auto 14px;font-size:1.6rem;}
+.svc-card h3{font-size:.92rem;color:var(--teal-900);margin-bottom:6px;font-family:'Manrope',sans-serif;font-weight:700;}
+.svc-card p{font-size:.8rem;color:var(--ink-soft);line-height:1.55;margin-bottom:12px;}
+.svc-card .btn-sm{font-family:'Manrope',sans-serif;font-size:.75rem;font-weight:700;color:var(--teal-800);border:1.5px solid var(--teal-800);padding:5px 14px;border-radius:999px;transition:all .18s;}
+.svc-card .btn-sm:hover{background:var(--teal-800);color:#fff;}
 
-  /* ---------- Scallop tooth-edge divider (signature motif) ---------- */
-  .scallop{
-    width:100%;
-    height:22px;
-    display:block;
-    line-height:0;
-  }
-  .scallop svg{width:100%; height:100%; display:block;}
-  .scallop-teal path{fill:var(--teal-800);}
-  .scallop-ivory path{fill:var(--ivory);}
-  .scallop-gold path{fill:var(--gold-300);}
+/* FEATURES */
+.features-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
+.feat-card{background:#fff;border-radius:20px;padding:32px 26px;border:1px solid rgba(26,95,122,.1);box-shadow:0 4px 18px rgba(0,0,0,.05);display:flex;gap:18px;align-items:flex-start;}
+.feat-icon{width:52px;height:52px;border-radius:14px;background:linear-gradient(135deg,var(--teal-800),var(--teal-700));display:flex;align-items:center;justify-content:center;flex:none;font-size:1.4rem;}
+.feat-card h3{font-size:1rem;color:var(--teal-900);margin-bottom:6px;font-family:'Manrope',sans-serif;font-weight:700;}
+.feat-card p{font-size:.87rem;color:var(--ink-soft);line-height:1.6;}
 
-  /* ---------- Top bar ---------- */
-  .topbar{
-    position:sticky; top:0; z-index:50;
-    background:rgba(250,246,236,.92);
-    backdrop-filter:blur(8px);
-    border-bottom:1px solid rgba(14,61,58,.12);
-  }
-  .topbar-inner{
-    max-width:1180px; margin:0 auto;
-    display:flex; align-items:center; justify-content:space-between;
-    padding:14px 24px;
-  }
-  .nav-links{
-    display:flex; align-items:center; gap:28px;
-    list-style:none;
-  }
-  .nav-links a{
-    font-family:'Manrope',sans-serif; font-weight:600; font-size:.88rem;
-    color:var(--teal-900); letter-spacing:.04em;
-    transition:color .18s;
-  }
-  .nav-links a:hover{color:var(--gold-500);}
-  .hamburger{
-    display:none; flex-direction:column; gap:5px; cursor:pointer;
-    background:none; border:none; padding:4px;
-  }
-  .hamburger span{
-    display:block; width:24px; height:2px;
-    background:var(--teal-900); border-radius:2px;
-    transition:all .3s;
-  }
-  .mobile-nav{
-    display:none; flex-direction:column; gap:0;
-    background:rgba(250,246,236,.98); backdrop-filter:blur(8px);
-    border-top:1px solid rgba(14,61,58,.1);
-    padding:12px 24px 20px;
-  }
-  .mobile-nav.open{display:flex;}
-  .mobile-nav a{
-    font-family:'Manrope',sans-serif; font-weight:600; font-size:.95rem;
-    color:var(--teal-900); padding:12px 0;
-    border-bottom:1px solid rgba(14,61,58,.07);
-  }
-  .brand{display:flex; align-items:center; gap:10px;}
-  .brand-mark{width:36px; height:36px; flex:none;}
-  .brand-name{font-family:'Fraunces','Noto Serif Devanagari',serif; font-weight:600; font-size:1.15rem; color:var(--teal-900); line-height:1.1;}
-  .brand-name span{display:block; font-family:'Manrope',sans-serif; font-size:.62rem; letter-spacing:.12em; color:var(--gold-500); font-weight:700; text-transform:uppercase;}
+/* ABOUT */
+.about-inner{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;}
+.about-img-wrap{position:relative;}
+.about-img-main{width:100%;height:380px;object-fit:cover;border-radius:24px;box-shadow:0 24px 48px -16px rgba(8,38,35,.2);}
+.about-badge{position:absolute;bottom:-18px;right:24px;background:var(--teal-900);color:var(--gold-300);font-family:'Manrope',sans-serif;font-weight:700;font-size:.8rem;padding:12px 22px;border-radius:999px;border:2px solid var(--gold-300);white-space:nowrap;}
+.about-text .eyebrow{color:var(--maroon);display:block;margin-bottom:10px;}
+.about-text h2{font-size:clamp(1.6rem,2.8vw,2.2rem);margin-bottom:16px;}
+.about-text p{color:var(--ink-soft);line-height:1.8;margin-bottom:14px;font-size:.97rem;}
+.about-vals{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:24px;}
+.about-val{background:var(--blue-light);border-radius:14px;padding:16px;border-left:3px solid var(--teal-700);}
+.about-val b{display:block;color:var(--teal-800);font-family:'Manrope',sans-serif;font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px;}
+.about-val span{font-size:.84rem;color:var(--ink-soft);line-height:1.5;}
 
-  .btn{
-    display:inline-flex; align-items:center; gap:8px;
-    font-family:'Manrope',sans-serif; font-weight:700; font-size:.92rem;
-    padding:12px 22px; border-radius:999px;
-    transition:transform .18s ease, box-shadow .18s ease;
-  }
-  .btn:hover{transform:translateY(-2px);}
-  .btn-gold{
-    background:linear-gradient(135deg,var(--gold-300),var(--gold-500));
-    color:var(--teal-900);
-    box-shadow:0 8px 20px rgba(201,151,63,.35);
-  }
-  .btn-outline{
-    border:1.5px solid var(--teal-800);
-    color:var(--teal-800);
-  }
-  .btn-ghost-ivory{
-    border:1.5px solid rgba(250,246,236,.5);
-    color:var(--ivory);
-  }
-  .btn small{font-family:'Manrope',sans-serif; font-weight:600; opacity:.8;}
+/* WHY CHOOSE */
+.why-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;}
+.why-card{background:rgba(255,255,255,.08);border:1px solid rgba(232,199,122,.2);border-radius:20px;padding:32px 24px;text-align:center;}
+.why-num{font-family:'Fraunces',serif;font-size:2.4rem;color:var(--gold-300);display:block;margin-bottom:6px;}
+.why-card h3{color:var(--ivory);font-size:1rem;margin-bottom:8px;font-family:'Manrope',sans-serif;font-weight:700;}
+.why-card p{color:rgba(250,246,236,.65);font-size:.85rem;line-height:1.6;}
 
-  /* ---------- Hero ---------- */
-  .hero{
-    background:
-      radial-gradient(circle at 15% 20%, rgba(232,199,122,.14), transparent 40%),
-      linear-gradient(180deg, var(--ivory) 0%, var(--ivory) 60%, var(--ivory-2) 100%);
-    padding:56px 24px 0;
-  }
-  .hero-inner{
-    max-width:1180px; margin:0 auto;
-    display:grid; grid-template-columns:1.05fr .95fr; gap:56px;
-    align-items:center;
-    padding-bottom:60px;
-  }
-  .chip{
-    display:inline-flex; align-items:center; gap:8px;
-    background:var(--teal-800); color:var(--gold-300);
-    padding:8px 16px; border-radius:999px; margin-bottom:22px;
-  }
-  .chip .dot{width:7px; height:7px; border-radius:50%; background:var(--gold-300); animation:pulse 1.8s infinite;}
-  @keyframes pulse{0%,100%{opacity:1;}50%{opacity:.35;}}
+/* DOCTORS */
+.doctor-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:28px;}
+.doctor-card{background:#fff;border-radius:24px;padding:32px 28px;display:flex;gap:22px;align-items:center;box-shadow:0 8px 28px rgba(0,0,0,.07);border:1px solid rgba(14,61,58,.07);}
+.doctor-photo{width:100px;height:100px;border-radius:50%;flex:none;overflow:hidden;border:4px solid transparent;background:linear-gradient(#fff,#fff) padding-box,linear-gradient(135deg,var(--gold-300),var(--gold-500)) border-box;}
+.doctor-photo img{width:100%;height:100%;object-fit:cover;}
+.doctor-card h3{font-size:1.15rem;margin-bottom:4px;}
+.doctor-card .role{font-family:'Manrope',sans-serif;font-size:.75rem;letter-spacing:.06em;color:var(--maroon);font-weight:700;text-transform:uppercase;margin-bottom:6px;}
+.doctor-card .meta{color:var(--ink-soft);font-size:.88rem;line-height:1.5;}
 
-  .hero h1{
-    font-size:clamp(2.1rem, 4.1vw, 3.4rem);
-    line-height:1.14;
-    margin-bottom:20px;
-  }
-  .hero h1 em{
-    font-style:italic; color:var(--maroon); font-weight:500;
-  }
-  .hero p.lede{
-    font-size:1.08rem; line-height:1.75; color:var(--ink-soft);
-    max-width:46ch; margin-bottom:30px;
-  }
-  .hero-ctas{display:flex; gap:14px; flex-wrap:wrap; margin-bottom:34px;}
-  .hero-stats{display:flex; gap:32px; flex-wrap:wrap;}
-  .hero-stat b{
-    font-family:'Fraunces',serif; font-size:1.7rem; color:var(--teal-900); display:block;
-  }
-  .hero-stat span{font-family:'Manrope',sans-serif; font-size:.78rem; color:var(--ink-soft); letter-spacing:.02em;}
+/* GALLERY */
+.gallery-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+.gal-item{border-radius:18px;overflow:hidden;position:relative;box-shadow:0 8px 20px rgba(0,0,0,.1);}
+.gal-item img{width:100%;height:220px;object-fit:cover;transition:transform .4s;}
+.gal-item:hover img{transform:scale(1.05);}
+.gal-item.wide{grid-column:span 2;}
+.gal-item.wide img{height:260px;}
+.gal-item.tall img{height:300px;}
+.gal-cap{position:absolute;bottom:0;left:0;right:0;background:linear-gradient(transparent,rgba(8,38,35,.82));color:#fff;padding:28px 16px 14px;font-family:'Manrope',sans-serif;font-size:.82rem;font-weight:600;}
 
-  /* Jharokha arch frame - signature element */
-  .arch-frame{
-    position:relative;
-    max-width:460px; margin:0 auto;
-  }
-  .arch-frame .arch-photo{
-    border-radius: 230px 230px 18px 18px;
-    overflow:hidden;
-    border:10px solid transparent;
-    background:
-      linear-gradient(var(--ivory),var(--ivory)) padding-box,
-      linear-gradient(135deg,var(--gold-300),var(--gold-500) 60%, var(--maroon)) border-box;
-    box-shadow:0 30px 60px -20px rgba(8,38,35,.35);
-    aspect-ratio: 894/420;
-  }
-  .arch-frame .arch-photo img{width:100%; height:100%; object-fit:cover; object-position:center 30%;}
-  .arch-frame::before{
-    content:"";
-    position:absolute; inset:-16px;
-    border-radius:246px 246px 34px 34px;
-    border:1.5px dashed rgba(201,151,63,.55);
-    pointer-events:none;
-  }
-  .arch-badge{
-    position:absolute; bottom:-22px; left:50%; transform:translateX(-50%);
-    background:var(--teal-900); color:var(--gold-300);
-    font-family:'Manrope',sans-serif; font-weight:700; font-size:.78rem;
-    padding:10px 20px; border-radius:999px; white-space:nowrap;
-    box-shadow:0 12px 24px rgba(8,38,35,.3);
-    border:1px solid rgba(232,199,122,.4);
-  }
+/* CTA SECTION */
+.cta-sec{background:linear-gradient(135deg,var(--teal-900),var(--teal-700));padding:80px 24px;text-align:center;}
+.cta-sec h2{color:var(--ivory);font-size:clamp(1.8rem,3vw,2.6rem);margin-bottom:14px;}
+.cta-sec p{color:rgba(250,246,236,.75);font-size:1rem;max-width:52ch;margin:0 auto 32px;line-height:1.7;}
+.cta-btns{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;}
 
-  /* ---------- Location banner ---------- */
-  .location-banner{
-    background:linear-gradient(120deg, var(--teal-900), var(--teal-700));
-    color:var(--ivory);
-    padding:52px 24px 60px;
-  }
-  .location-inner{
-    max-width:1180px; margin:0 auto;
-    display:grid; grid-template-columns:auto 1fr auto; gap:40px;
-    align-items:center;
-  }
-  .location-pin{
-    width:64px; height:64px; flex:none;
-    border-radius:50%;
-    background:linear-gradient(135deg,var(--gold-300),var(--gold-500));
-    display:flex; align-items:center; justify-content:center;
-  }
-  .location-eyebrow{color:var(--gold-300); margin-bottom:10px;}
-  .location-inner h2{color:var(--ivory); font-size:clamp(1.5rem,2.6vw,2.1rem); margin-bottom:10px;}
-  .location-inner p{color:rgba(250,246,236,.82); line-height:1.7; max-width:56ch;}
-  .location-inner p b{color:var(--gold-300); font-weight:600;}
+/* TRUST STRIP */
+.trust-strip{padding:36px 24px;background:var(--gold-100);}
+.trust-inner{max-width:1180px;margin:0 auto;display:flex;justify-content:space-around;flex-wrap:wrap;gap:20px;text-align:center;}
+.trust-item b{display:block;font-family:'Fraunces',serif;font-size:1.6rem;color:var(--teal-900);}
+.trust-item span{font-family:'Manrope',sans-serif;font-size:.75rem;color:var(--ink-soft);}
 
-  /* ---------- Services ---------- */
-  .services{padding:88px 24px; max-width:1180px; margin:0 auto;}
-  .section-head{max-width:640px; margin:0 auto 52px; text-align:center;}
-  .section-head .eyebrow{color:var(--maroon); display:block; margin-bottom:12px;}
-  .section-head h2{font-size:clamp(1.7rem,3vw,2.4rem);}
+/* CONTACT */
+.contact-sec{background:var(--teal-900);color:var(--ivory);padding:80px 24px 40px;}
+.contact-inner{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:1.1fr .9fr;gap:56px;}
+.contact-sec h2{color:var(--ivory);font-size:clamp(1.5rem,2.6vw,2rem);margin-bottom:16px;}
+.contact-sec p{color:rgba(250,246,236,.72);line-height:1.8;margin-bottom:24px;}
+.contact-detail{display:flex;gap:14px;align-items:flex-start;margin-bottom:20px;}
+.contact-detail .ic{width:40px;height:40px;border-radius:12px;flex:none;background:rgba(232,199,122,.14);border:1px solid rgba(232,199,122,.3);display:flex;align-items:center;justify-content:center;}
+.contact-detail b{display:block;font-family:'Manrope',sans-serif;font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-300);margin-bottom:3px;}
+.contact-detail span{color:rgba(250,246,236,.85);font-size:.95rem;line-height:1.5;}
+.appt-card{background:linear-gradient(150deg,var(--teal-700),var(--teal-800));border:1px solid rgba(232,199,122,.25);border-radius:22px;padding:36px 30px;text-align:center;}
+.appt-card .eyebrow{color:var(--gold-300);display:block;margin-bottom:12px;}
+.appt-card h3{color:var(--ivory);font-size:1.3rem;margin-bottom:8px;}
+.appt-card p{color:rgba(250,246,236,.7);font-size:.9rem;margin-bottom:24px;}
+.appt-card .btn{width:100%;justify-content:center;margin-bottom:10px;}
 
-  .services-grid{
-    display:grid; grid-template-columns:repeat(3,1fr); gap:22px;
-  }
-  .service-card{
-    background:var(--teal-800);
-    color:var(--ivory);
-    border-radius:22px;
-    padding:32px 26px;
-    transition:transform .25s ease, box-shadow .25s ease;
-    position:relative;
-    overflow:hidden;
-  }
-  .service-card:hover{transform:translateY(-6px); box-shadow:0 24px 40px -18px rgba(8,38,35,.4);}
-  .service-card::after{
-    content:""; position:absolute; right:-30px; top:-30px; width:110px; height:110px;
-    border-radius:50%; background:rgba(232,199,122,.08);
-  }
-  .service-icon{
-    width:52px; height:52px; border-radius:50%;
-    background:rgba(232,199,122,.14);
-    border:1px solid rgba(232,199,122,.4);
-    display:flex; align-items:center; justify-content:center;
-    margin-bottom:20px;
-  }
-  .service-card h3{
-    color:var(--gold-300); font-size:1.05rem; font-weight:600; margin-bottom:8px;
-    font-family:'Noto Serif Devanagari',serif;
-  }
-  .service-card p{color:rgba(250,246,236,.72); font-size:.92rem; line-height:1.6;}
+/* LOCATION BANNER */
+.loc-banner{background:linear-gradient(120deg,var(--teal-900),var(--teal-700));color:var(--ivory);padding:48px 24px;}
+.loc-inner{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:auto 1fr auto;gap:36px;align-items:center;}
+.loc-pin{width:60px;height:60px;border-radius:50%;background:linear-gradient(135deg,var(--gold-300),var(--gold-500));display:flex;align-items:center;justify-content:center;flex:none;}
+.loc-inner h2{color:var(--ivory);font-size:clamp(1.3rem,2.4vw,1.9rem);margin-bottom:8px;}
+.loc-inner p{color:rgba(250,246,236,.8);line-height:1.7;font-size:.95rem;}
+.loc-inner p b{color:var(--gold-300);}
 
-  /* ---------- Doctors ---------- */
-  .doctors{
-    background:var(--ivory-2);
-    padding:88px 24px;
-  }
-  .doctors-inner{max-width:1180px; margin:0 auto;}
-  .doctor-grid{
-    display:grid; grid-template-columns:1fr 1fr; gap:32px;
-  }
-  .doctor-card{
-    background:var(--ivory);
-    border-radius:26px;
-    padding:38px 34px;
-    display:flex; gap:26px; align-items:center;
-    box-shadow:0 20px 40px -26px rgba(8,38,35,.25);
-    border:1px solid rgba(14,61,58,.08);
-  }
-  .doctor-photo{
-    width:104px; height:104px; border-radius:50%; flex:none;
-    overflow:hidden;
-    border:4px solid transparent;
-    background:linear-gradient(var(--ivory),var(--ivory)) padding-box,
-      linear-gradient(135deg,var(--gold-300),var(--gold-500)) border-box;
-  }
-  .doctor-photo img{width:100%; height:100%; object-fit:cover;}
-  .doctor-card h3{font-size:1.2rem; margin-bottom:4px;}
-  .doctor-card .role{
-    font-family:'Manrope',sans-serif; font-size:.78rem; letter-spacing:.06em;
-    color:var(--maroon); font-weight:700; text-transform:uppercase; margin-bottom:8px;
-  }
-  .doctor-card .meta{color:var(--ink-soft); font-size:.9rem;}
+/* FOOTER */
+.site-footer{background:var(--teal-900);color:var(--ivory);padding:60px 24px 0;border-top:1px solid rgba(232,199,122,.15);}
+.footer-grid{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:44px;padding-bottom:48px;}
+.footer-brand p{color:rgba(250,246,236,.6);font-size:.87rem;line-height:1.75;margin-bottom:20px;}
+.footer-social{display:flex;gap:10px;}
+.social-btn{width:38px;height:38px;border-radius:50%;background:rgba(232,199,122,.12);border:1px solid rgba(232,199,122,.3);display:flex;align-items:center;justify-content:center;transition:background .2s;}
+.social-btn:hover{background:rgba(232,199,122,.25);}
+.footer-col h4{font-family:'Manrope',sans-serif;font-size:.73rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-300);margin-bottom:16px;}
+.footer-col ul{list-style:none;}
+.footer-col ul li{margin-bottom:9px;}
+.footer-col ul li a{color:rgba(250,246,236,.65);font-size:.88rem;transition:color .18s;}
+.footer-col ul li a:hover{color:var(--gold-300);}
+.footer-contact-item{display:flex;gap:9px;align-items:flex-start;margin-bottom:12px;}
+.footer-contact-item svg{flex:none;margin-top:2px;}
+.footer-contact-item span{color:rgba(250,246,236,.65);font-size:.86rem;line-height:1.5;}
+.footer-bar{max-width:1180px;margin:0 auto;border-top:1px solid rgba(250,246,236,.1);padding:20px 0;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-family:'Manrope',sans-serif;font-size:.76rem;color:rgba(250,246,236,.45);}
 
-  /* ---------- Trust strip ---------- */
-  .trust-strip{
-    padding:40px 24px;
-    background:var(--gold-100);
-  }
-  .trust-inner{
-    max-width:1180px; margin:0 auto;
-    display:flex; justify-content:space-around; flex-wrap:wrap; gap:24px;
-    text-align:center;
-  }
-  .trust-item b{display:block; font-family:'Fraunces',serif; font-size:1.6rem; color:var(--teal-900);}
-  .trust-item span{font-family:'Manrope',sans-serif; font-size:.78rem; color:var(--ink-soft); letter-spacing:.02em;}
+/* SCALLOP */
+.scallop{width:100%;height:22px;display:block;line-height:0;}
+.scallop svg{width:100%;height:100%;display:block;}
+.scallop-teal path{fill:var(--teal-800);}
+.scallop-ivory path{fill:#fff;}
+.scallop-blue path{fill:var(--blue-light);}
 
-  /* ---------- Contact / footer ---------- */
-  .contact{
-    background:var(--teal-900);
-    color:var(--ivory);
-    padding:80px 24px 40px;
-  }
-  .contact-inner{
-    max-width:1180px; margin:0 auto;
-    display:grid; grid-template-columns:1.1fr .9fr; gap:56px;
-  }
-  .contact h2{color:var(--ivory); font-size:clamp(1.6rem,2.8vw,2.2rem); margin-bottom:18px;}
-  .contact p{color:rgba(250,246,236,.72); line-height:1.8; margin-bottom:28px; max-width:52ch;}
-  .contact-detail{
-    display:flex; gap:16px; align-items:flex-start; margin-bottom:22px;
-  }
-  .contact-detail .ic{
-    width:40px; height:40px; border-radius:12px; flex:none;
-    background:rgba(232,199,122,.14); border:1px solid rgba(232,199,122,.35);
-    display:flex; align-items:center; justify-content:center;
-  }
-  .contact-detail b{display:block; font-family:'Manrope',sans-serif; font-size:.72rem; letter-spacing:.1em; text-transform:uppercase; color:var(--gold-300); margin-bottom:4px;}
-  .contact-detail span{color:rgba(250,246,236,.85); font-size:1rem; line-height:1.5;}
+/* RESPONSIVE */
+@media(max-width:1024px){
+  .services-grid{grid-template-columns:repeat(3,1fr);}
+  .why-grid{grid-template-columns:repeat(2,1fr);}
+}
+@media(max-width:900px){
+  .hero-inner{grid-template-columns:1fr;gap:32px;}
+  .arch{height:300px;order:-1;max-width:440px;margin:0 auto;width:100%;}
+  .about-inner{grid-template-columns:1fr;}
+  .features-grid{grid-template-columns:1fr 1fr;}
+  .doctor-grid{grid-template-columns:1fr;}
+  .contact-inner{grid-template-columns:1fr;}
+  .loc-inner{grid-template-columns:1fr;gap:16px;}
+  .footer-grid{grid-template-columns:1fr 1fr;gap:32px;}
+  .gallery-grid{grid-template-columns:1fr 1fr;}
+  .gal-item.wide{grid-column:span 2;}
+  .gal-item.tall img{height:220px;}
+  .hero{padding:40px 16px 0;}
+  .sec{padding:60px 16px;}
+}
+@media(max-width:560px){
+  .hero{padding:24px 14px 0;}
+  .hero-inner{gap:24px;padding-bottom:36px;}
+  .arch{height:160px;border-radius:14px;order:2;}
+  .hero h1{font-size:1.7rem;}
+  .hero p.lede{font-size:.93rem;}
+  .hero-ctas{flex-direction:column;align-items:stretch;}
+  .hero-ctas .btn{justify-content:center;}
+  .hero-stats{gap:16px;}
+  .services-grid{grid-template-columns:1fr 1fr;}
+  .features-grid{grid-template-columns:1fr;}
+  .why-grid{grid-template-columns:1fr 1fr;}
+  .doctor-card{flex-direction:column;text-align:center;padding:24px 18px;}
+  .doctor-photo{margin:0 auto;}
+  .gallery-grid{grid-template-columns:1fr;}
+  .gal-item.wide,.gal-item.tall{grid-column:span 1;}
+  .gal-item img,.gal-item.wide img,.gal-item.tall img{height:200px;}
+  .about-vals{grid-template-columns:1fr;}
+  .footer-grid{grid-template-columns:1fr;gap:28px;}
+  .footer-brand{text-align:center;}
+  .footer-brand .brand{justify-content:center;}
+  .footer-social{justify-content:center;}
+  .footer-col{text-align:center;}
+  .footer-bar{flex-direction:column;text-align:center;}
+  .nav-links{display:none;}
+  .hamburger{display:flex;}
+  .topbar-btn-hide{display:none;}
+  .loc-inner{text-align:left;}
+  .cta-btns{flex-direction:column;align-items:center;}
+  .sec{padding:48px 14px;}
+  .trust-inner{gap:16px;}
+  .contact-inner{gap:32px;}
+  .appt-card{padding:24px 18px;}
+  .brand-name span{display:none;}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;}}
 
-  .cta-card{
-    background:linear-gradient(150deg, var(--teal-700), var(--teal-800));
-    border:1px solid rgba(232,199,122,.25);
-    border-radius:24px;
-    padding:38px 34px;
-    text-align:center;
-  }
-  .cta-card .eyebrow{color:var(--gold-300); margin-bottom:14px;}
-  .cta-card h3{color:var(--ivory); font-size:1.4rem; margin-bottom:8px;}
-  .cta-card p{color:rgba(250,246,236,.7); font-size:.92rem; margin-bottom:26px;}
-  .cta-card .btn{width:100%; justify-content:center; margin-bottom:12px;}
-
-  .footer-bottom{
-    max-width:1180px; margin:56px auto 0; padding-top:26px;
-    border-top:1px solid rgba(250,246,236,.14);
-    display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px;
-    font-family:'Manrope',sans-serif; font-size:.8rem; color:rgba(250,246,236,.55);
-  }
-
-  /* ---------- About ---------- */
-  .about{padding:88px 24px; background:var(--ivory);}
-  .about-inner{
-    max-width:1180px; margin:0 auto;
-    display:grid; grid-template-columns:1fr 1fr; gap:64px; align-items:center;
-  }
-  .about-img-grid{
-    display:grid; grid-template-columns:1fr 1fr; gap:14px;
-  }
-  .about-img-grid img{
-    border-radius:18px; width:100%; height:200px; object-fit:cover;
-    box-shadow:0 12px 28px -10px rgba(8,38,35,.2);
-  }
-  .about-img-grid img:first-child{
-    grid-column:1/-1; height:240px;
-  }
-  .about-text .eyebrow{color:var(--maroon); display:block; margin-bottom:12px;}
-  .about-text h2{font-size:clamp(1.7rem,3vw,2.3rem); margin-bottom:18px;}
-  .about-text p{color:var(--ink-soft); line-height:1.8; margin-bottom:16px;}
-  .about-values{
-    display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:28px;
-  }
-  .about-val{
-    background:var(--teal-800); color:var(--ivory);
-    border-radius:16px; padding:20px 18px;
-  }
-  .about-val b{display:block; color:var(--gold-300); font-family:'Manrope',sans-serif; font-size:.8rem; letter-spacing:.08em; text-transform:uppercase; margin-bottom:6px;}
-  .about-val span{font-size:.88rem; color:rgba(250,246,236,.75); line-height:1.5;}
-
-  /* ---------- Gallery ---------- */
-  .gallery{padding:88px 24px; background:var(--ivory-2);}
-  .gallery-grid{
-    max-width:1180px; margin:0 auto;
-    display:grid;
-    grid-template-columns:repeat(3,1fr);
-    grid-template-rows:auto;
-    gap:16px;
-  }
-  .gallery-item{
-    border-radius:20px; overflow:hidden;
-    position:relative;
-    box-shadow:0 10px 24px -10px rgba(8,38,35,.2);
-  }
-  .gallery-item img{
-    width:100%; height:220px; object-fit:cover;
-    transition:transform .4s ease;
-    display:block;
-  }
-  .gallery-item:hover img{transform:scale(1.05);}
-  .gallery-item.tall img{height:340px;}
-  .gallery-item.wide{grid-column:span 2;}
-  .gallery-item.wide img{height:260px;}
-  .gallery-caption{
-    position:absolute; bottom:0; left:0; right:0;
-    background:linear-gradient(transparent, rgba(8,38,35,.75));
-    color:var(--ivory); padding:28px 18px 16px;
-    font-family:'Manrope',sans-serif; font-size:.82rem; font-weight:600;
-  }
-
-  /* ---------- Contact Form ---------- */
-  .contact-form-wrap{
-    background:linear-gradient(150deg, var(--teal-700), var(--teal-800));
-    border:1px solid rgba(232,199,122,.25);
-    border-radius:24px; padding:38px 34px;
-  }
-  .contact-form-wrap .eyebrow{color:var(--gold-300); display:block; margin-bottom:14px;}
-  .contact-form-wrap h3{color:var(--ivory); font-size:1.3rem; margin-bottom:22px;}
-  .form-row{display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-bottom:14px;}
-  .form-field{display:flex; flex-direction:column; gap:6px; margin-bottom:14px;}
-  .form-field label{font-family:'Manrope',sans-serif; font-size:.75rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--gold-300);}
-  .form-field input, .form-field textarea, .form-field select{
-    background:rgba(250,246,236,.08); border:1px solid rgba(232,199,122,.3);
-    border-radius:10px; padding:12px 14px;
-    color:var(--ivory); font-family:'Hind',sans-serif; font-size:.95rem;
-    outline:none; transition:border-color .2s;
-  }
-  .form-field input:focus, .form-field textarea:focus{
-    border-color:var(--gold-300);
-  }
-  .form-field input::placeholder, .form-field textarea::placeholder{color:rgba(250,246,236,.4);}
-  .form-field textarea{resize:vertical; min-height:100px;}
-
-  /* ---------- Footer ---------- */
-  .site-footer{
-    background:var(--teal-900);
-    color:var(--ivory);
-    padding:64px 24px 0;
-    border-top:1px solid rgba(232,199,122,.15);
-  }
-  .footer-grid{
-    max-width:1180px; margin:0 auto;
-    display:grid; grid-template-columns:1.6fr 1fr 1fr 1fr; gap:48px;
-    padding-bottom:52px;
-  }
-  .footer-brand .brand-name{font-size:1.1rem; margin-bottom:14px;}
-  .footer-brand p{color:rgba(250,246,236,.6); font-size:.88rem; line-height:1.75; max-width:28ch; margin-bottom:22px;}
-  .footer-social{display:flex; gap:12px;}
-  .social-btn{
-    width:40px; height:40px; border-radius:50%;
-    background:rgba(232,199,122,.12); border:1px solid rgba(232,199,122,.3);
-    display:flex; align-items:center; justify-content:center;
-    transition:background .2s;
-  }
-  .social-btn:hover{background:rgba(232,199,122,.25);}
-  .footer-col h4{
-    font-family:'Manrope',sans-serif; font-size:.75rem; font-weight:700;
-    letter-spacing:.12em; text-transform:uppercase;
-    color:var(--gold-300); margin-bottom:18px;
-  }
-  .footer-col ul{list-style:none;}
-  .footer-col ul li{margin-bottom:10px;}
-  .footer-col ul li a{
-    color:rgba(250,246,236,.65); font-size:.9rem;
-    transition:color .18s;
-  }
-  .footer-col ul li a:hover{color:var(--gold-300);}
-  .footer-contact-item{
-    display:flex; gap:10px; align-items:flex-start; margin-bottom:14px;
-  }
-  .footer-contact-item svg{flex:none; margin-top:2px;}
-  .footer-contact-item span{color:rgba(250,246,236,.65); font-size:.88rem; line-height:1.5;}
-  .footer-bar{
-    max-width:1180px; margin:0 auto;
-    border-top:1px solid rgba(250,246,236,.1);
-    padding:22px 0;
-    display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px;
-    font-family:'Manrope',sans-serif; font-size:.78rem; color:rgba(250,246,236,.45);
-  }
-
-  @media (max-width:900px){
-    .hero-inner{grid-template-columns:1fr; gap:36px;}
-    .arch{height:360px; border-radius:16px; order:-1; max-width:420px; margin:0 auto; width:100%;}
-    .location-inner{grid-template-columns:1fr; gap:20px; text-align:left;}
-    .location-pin{margin-bottom:4px;}
-    .services-grid{grid-template-columns:1fr 1fr;}
-    .doctor-grid{grid-template-columns:1fr;}
-    .contact-inner{grid-template-columns:1fr;}
-    .about-inner{grid-template-columns:1fr;}
-    .footer-grid{grid-template-columns:1fr 1fr; gap:32px;}
-    .gallery-grid{grid-template-columns:1fr 1fr;}
-    .gallery-item.wide{grid-column:span 2;}
-    .hero{padding:40px 16px 0;}
-    .about{padding:60px 16px;}
-    .services{padding:60px 16px;}
-    .doctors{padding:60px 16px;}
-    .gallery{padding:60px 16px;}
-    .contact{padding:60px 16px 32px;}
-    .site-footer{padding:48px 20px 0;}
-    .footer-brand p{max-width:100%;}
-  }
-  @media (max-width:560px){
-    .hero{padding:28px 14px 0;}
-    .hero-inner{grid-template-columns:1fr; gap:28px; padding-bottom:40px;}
-    .arch{height:160px; border-radius:14px; order:2;}
-    .hero-stats{margin-top:0;}
-    .hero h1{font-size:1.75rem;}
-    .hero p.lede{font-size:.95rem;}
-    .hero-ctas{flex-direction:column; align-items:stretch;}
-    .hero-ctas .btn{justify-content:center;}
-    .hero-stats{gap:18px; justify-content:space-between;}
-    .hero-stat b{font-size:1.3rem;}
-    .chip{font-size:.65rem; padding:6px 12px;}
-    .services-grid{grid-template-columns:1fr;}
-    .services{padding:48px 14px;}
-    .doctor-card{flex-direction:column; text-align:center; padding:28px 20px;}
-    .doctor-photo{margin:0 auto;}
-    .trust-inner{gap:20px; justify-content:center;}
-    .trust-item{min-width:80px;}
-    .topbar-inner{padding:10px 14px;}
-    .brand-name{font-size:.9rem;}
-    .brand-name span{display:none;}
-    .nav-links{display:none;}
-    .hamburger{display:flex;}
-    .btn.btn-gold.topbar-btn{display:none;}
-    .about{padding:48px 14px;}
-    .about-inner{gap:32px;}
-    .about-img-grid img{height:160px;}
-    .about-img-grid img:first-child{height:200px;}
-    .about-values{grid-template-columns:1fr;}
-    .gallery{padding:48px 14px;}
-    .gallery-grid{grid-template-columns:1fr;}
-    .gallery-item.wide{grid-column:span 1;}
-    .gallery-item img{height:200px;}
-    .gallery-item.tall img{height:200px;}
-    .gallery-item.wide img{height:200px;}
-    .doctors{padding:48px 14px;}
-    .contact{padding:48px 14px 28px;}
-    .contact-inner{gap:36px;}
-    .cta-card{padding:28px 20px;}
-    .location-banner{padding:36px 14px 44px;}
-    .location-inner{gap:16px;}
-    .location-pin{width:48px; height:48px;}
-    .location-inner h2{font-size:1.2rem;}
-    /* Footer mobile */
-    .site-footer{padding:36px 14px 0;}
-    .footer-grid{grid-template-columns:1fr; gap:32px; padding-bottom:36px;}
-    .footer-brand{text-align:center;}
-    .footer-brand .brand{justify-content:center;}
-    .footer-brand p{max-width:100%; text-align:center;}
-    .footer-social{justify-content:center;}
-    .footer-col{text-align:center;}
-    .footer-col ul li a{font-size:.95rem;}
-    .footer-contact-item{justify-content:flex-start; text-align:left;}
-    .footer-bar{flex-direction:column; text-align:center; padding:16px 0; gap:6px;}
-    .footer-bottom{flex-direction:column; text-align:center; gap:6px;}
-    .form-row{grid-template-columns:1fr;}
-    .section-head{margin-bottom:32px;}
-    .section-head h2{font-size:1.5rem;}
-  }
-
-  @media (prefers-reduced-motion: reduce){
-    *{animation:none !important; transition:none !important;}
-  }
-
-
-  /* ---------- Slider ---------- */
-  .arch{
-    width:100%;
-    height:460px;
-    position:relative;
-    overflow:hidden;
-    border-radius:20px;
-    background:#f8f4e8;
-    flex-shrink:0;
-    box-shadow:0 20px 50px -15px rgba(8,38,35,.25);
-  }
-  .dental-slider{
-    width:100%;
-    height:100%;
-    position:relative;
-    overflow:hidden;
-  }
-  .dental-slider img{
-    position:absolute;
-    width:100%;
-    height:100%;
-    object-fit:cover;
-    object-position:center center;
-    top:0;
-    left:0;
-    opacity:0;
-    transition:opacity 0.8s ease-in-out;
-  }
-  .dental-slider img.active{opacity:1;}
+/* ===== SERVICE MODAL ===== */
+.svc-modal-overlay{position:fixed;inset:0;background:rgba(8,38,35,.72);z-index:1000;display:flex;align-items:center;justify-content:center;padding:16px;opacity:0;pointer-events:none;transition:opacity .28s ease;}
+.svc-modal-overlay.open{opacity:1;pointer-events:all;}
+.svc-modal{background:#fff;border-radius:24px;max-width:820px;width:100%;max-height:90vh;overflow-y:auto;position:relative;transform:translateY(24px);transition:transform .28s ease;box-shadow:0 32px 80px rgba(8,38,35,.35);}
+.svc-modal-overlay.open .svc-modal{transform:translateY(0);}
+.svc-modal-img{width:100%;height:240px;object-fit:cover;border-radius:24px 24px 0 0;display:block;}
+.svc-modal-body{padding:32px 36px 36px;}
+.svc-modal-tag{font-family:'Manrope',sans-serif;font-size:.7rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--maroon);margin-bottom:8px;display:block;}
+.svc-modal-body h2{font-size:1.6rem;color:var(--teal-900);margin-bottom:10px;}
+.svc-modal-intro{font-size:1rem;color:var(--ink-soft);line-height:1.75;margin-bottom:24px;border-left:3px solid var(--gold-300);padding-left:14px;}
+.svc-modal-section{margin-bottom:22px;}
+.svc-modal-section h4{font-family:'Manrope',sans-serif;font-weight:700;font-size:.88rem;color:var(--teal-800);text-transform:uppercase;letter-spacing:.08em;margin-bottom:10px;display:flex;align-items:center;gap:7px;}
+.svc-modal-section h4::before{content:'';display:inline-block;width:14px;height:3px;background:var(--gold-500);border-radius:2px;}
+.svc-modal-section p{font-size:.93rem;color:var(--ink-soft);line-height:1.75;}
+.svc-modal-section ul{list-style:none;padding:0;}
+.svc-modal-section ul li{font-size:.92rem;color:var(--ink-soft);line-height:1.7;padding:4px 0 4px 20px;position:relative;}
+.svc-modal-section ul li::before{content:'•';position:absolute;left:0;color:var(--gold-500);font-weight:700;}
+.svc-faq{background:var(--blue-light);border-radius:14px;padding:20px 22px;margin-bottom:22px;}
+.svc-faq-item{border-bottom:1px solid rgba(14,61,58,.1);padding:12px 0;}
+.svc-faq-item:last-child{border-bottom:none;padding-bottom:0;}
+.svc-faq-q{font-family:'Manrope',sans-serif;font-weight:700;font-size:.88rem;color:var(--teal-900);margin-bottom:5px;}
+.svc-faq-a{font-size:.86rem;color:var(--ink-soft);line-height:1.65;}
+.svc-modal-cta{background:linear-gradient(135deg,var(--teal-900),var(--teal-700));border-radius:16px;padding:24px 26px;text-align:center;margin-top:8px;}
+.svc-modal-cta p{color:rgba(250,246,236,.8);font-size:.9rem;margin-bottom:16px;line-height:1.6;}
+.svc-modal-cta-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;}
+.svc-modal-close{position:absolute;top:14px;right:14px;width:36px;height:36px;border-radius:50%;background:rgba(8,38,35,.55);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;z-index:10;transition:background .18s;}
+.svc-modal-close:hover{background:rgba(8,38,35,.85);}
+.svc-modal-close svg{pointer-events:none;}
+@media(max-width:560px){
+  .svc-modal{border-radius:18px;max-height:95vh;}
+  .svc-modal-img{height:180px;border-radius:18px 18px 0 0;}
+  .svc-modal-body{padding:20px 18px 24px;}
+  .svc-modal-body h2{font-size:1.3rem;}
+  .svc-modal-cta-btns{flex-direction:column;}
+  .svc-modal-cta-btns .btn{justify-content:center;}
+}
 </style>
 </head>
 <body>
 
-<!-- ===================== TOP BAR ===================== -->
+<!-- TOPBAR -->
 <div class="topbar">
   <div class="topbar-inner">
-    <div class="brand">
+    <a href="#" class="brand" style="text-decoration:none;">
       <svg class="brand-mark" viewBox="0 0 48 48" fill="none">
         <path d="M24 6c-6.5 0-11 3.6-11 9.8 0 4.9 1.7 8 2.6 13.4.8 4.8 1 12.8 4.9 12.8 3.4 0 3-8.7 3.5-11.4.3-1.7 1-2.9 2-2.9s1.7 1.2 2 2.9c.5 2.7.1 11.4 3.5 11.4 3.9 0 4.1-8 4.9-12.8.9-5.4 2.6-8.5 2.6-13.4C35 9.6 30.5 6 24 6z" fill="#0E3D3A" stroke="#C9973F" stroke-width="1.4"/>
       </svg>
       <div class="brand-name">राजस्थान डेंटल हॉस्पिटल<span>Neem Ka Thana, Rajasthan</span></div>
-    </div>
+    </a>
     <ul class="nav-links">
       <li><a href="#about">हमारे बारे में</a></li>
       <li><a href="#services">सेवाएँ</a></li>
-      <li><a href="gallery.html">गैलरी</a></li>
+      <li><a href="#doctors">डॉक्टर</a></li>
+      <li><a href="#gallery">गैलरी</a></li>
       <li><a href="#contact">संपर्क</a></li>
     </ul>
-    <a class="btn btn-gold topbar-btn" href="tel:+917737733077">📞 77377&nbsp;33077</a>
+    <a class="btn btn-gold topbar-btn-hide" href="tel:+917737733077">📞 77377&nbsp;33077</a>
     <button class="hamburger" onclick="document.getElementById('mobileNav').classList.toggle('open')" aria-label="Menu">
       <span></span><span></span><span></span>
     </button>
@@ -623,241 +317,398 @@
   <nav class="mobile-nav" id="mobileNav">
     <a href="#about" onclick="document.getElementById('mobileNav').classList.remove('open')">हमारे बारे में</a>
     <a href="#services" onclick="document.getElementById('mobileNav').classList.remove('open')">सेवाएँ</a>
-    <a href="gallery.html" onclick="document.getElementById('mobileNav').classList.remove('open')">गैलरी</a>
+    <a href="#doctors" onclick="document.getElementById('mobileNav').classList.remove('open')">डॉक्टर</a>
+    <a href="#gallery" onclick="document.getElementById('mobileNav').classList.remove('open')">गैलरी</a>
     <a href="#contact" onclick="document.getElementById('mobileNav').classList.remove('open')">संपर्क</a>
     <a class="btn btn-gold" style="margin-top:10px;justify-content:center;" href="tel:+917737733077">📞 77377 33077</a>
   </nav>
 </div>
 
-<!-- ===================== HERO ===================== -->
+<!-- HERO -->
 <section class="hero">
   <div class="hero-inner">
     <div>
-      <div class="chip"><span class="dot"></span> <span class="eyebrow" style="color:var(--gold-300)">नया स्थान अब खुल चुका है</span></div>
-      <h1>हमेशा की <em>मुस्कान</em> के लिए,<br>एक कदम हमारी ओर</h1>
-      <p class="lede">राजस्थान डेंटल हॉस्पिटल अब नए व बड़े स्थान पर आपकी सेवा में उपस्थित है — डॉ. के. के. यादव और डॉ. सोनिया यादव की 15+ वर्षों के अनुभवी टीम के साथ, सभी उम्र के लिए संपूर्ण दंत चिकित्सा।</p>
+      <div class="chip"><span class="dot"></span><span class="eyebrow" style="color:var(--gold-300)">राजस्थान दंत चिकित्सालय (RDC)</span></div>
+      <h1>आपके <em>मुस्कुराते</em> चेहरे की<br>बेहतर देखभाल</h1>
+      <p class="sub-h">अब बेहतर सुविधाओं और विस्तृत परिसर के साथ</p>
+      <p class="lede">राजस्थान डेंटल हॉस्पिटल अब नए व बड़े स्थान पर आपकी सेवा में उपस्थित है। डॉ. के. के. यादव और डॉ. सोनिया यादव की अनुभवी टीम के साथ, सभी उम्र के लिए संपूर्ण दंत चिकित्सा — आधुनिक उपकरणों और दर्द रहित तकनीकों के साथ।</p>
       <div class="hero-ctas">
-        <a class="btn btn-gold" href="tel:+917737733077">📞 अभी कॉल करें</a>
-        <a class="btn btn-outline" href="https://www.google.com/maps/search/?api=1&query=Rajasthan+Dental+Hospital+Neem+Ka+Thana" target="_blank" rel="noopener">📍 नया पता देखें</a>
+        <a class="btn btn-gold" href="tel:+917737733077">📞 अपॉइंटमेंट बुक करें</a>
+        <a class="btn btn-outline" href="#services">हमारी सेवाएं देखें</a>
       </div>
       <div class="hero-stats">
         <div class="hero-stat"><b>15+</b><span>वर्षों का अनुभव</span></div>
-        <div class="hero-stat"><b>9–9</b><span>सुबह से रात, सातों दिन</span></div>
-        <div class="hero-stat"><b>2</b><span>विशेषज्ञ डेंटल सर्जन</span></div>
+        <div class="hero-stat"><b>9–9</b><span>सातों दिन खुला</span></div>
+        <div class="hero-stat"><b>15+</b><span>दंत चिकित्सा सेवाएं</span></div>
       </div>
     </div>
-  
-  <div class="arch">
-    <div class="dental-slider">
-      <img src="img1.jpg" alt="राजस्थान डेंटल हॉस्पिटल में दंत चिकित्सा उपचार">
-      <img src="img2.jpg" alt="डेंटल डॉक्टर द्वारा दंत चिकित्सा">
-      <img src="img3.jpg" alt="आधुनिक डेंटल क्लिनिक">
-      <img src="img4.jpg" alt="डेंटल उपचार और देखभाल">
-    </div>
-  </div>
-  </div>
-
-  <div class="scallop scallop-teal"><svg viewBox="0 0 800 22" preserveAspectRatio="none"><path d="M0,0 H800 V10 C 780,22 760,22 740,10 C 720,22 700,22 680,10 C 660,22 640,22 620,10 C 600,22 580,22 560,10 C 540,22 520,22 500,10 C 480,22 460,22 440,10 C 420,22 400,22 380,10 C 360,22 340,22 320,10 C 300,22 280,22 260,10 C 240,22 220,22 200,10 C 180,22 160,22 140,10 C 120,22 100,22 80,10 C 60,22 40,22 20,10 C 10,16 0,10 0,10 Z"/></svg></div>
-</section>
-
-<!-- ===================== ABOUT ===================== -->
-<section class="about" id="about">
-  <div class="about-inner">
-    <div class="about-img-grid">
-      <img src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?w=800&q=80" alt="डेंटल क्लिनिक">
-      <img src="https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?w=400&q=80" alt="डेंटल चेकअप">
-      <img src="https://images.unsplash.com/photo-1606811841689-23dfddce3e95?w=400&q=80" alt="डॉक्टर कंसल्टेशन">
-    </div>
-    <div class="about-text">
-      <span class="eyebrow">हमारे बारे में</span>
-      <h2>नीम का थाना का सबसे भरोसेमंद डेंटल हॉस्पिटल</h2>
-      <p>राजस्थान डेंटल हॉस्पिटल की स्थापना डॉ. के. के. यादव और डॉ. सोनिया यादव ने 15 वर्ष पहले इस सोच के साथ की कि हर व्यक्ति को श्रेष्ठ दंत चिकित्सा मिलनी चाहिए — चाहे वह शहर में हो या गाँव में।</p>
-      <p>हम आधुनिक उपकरणों, दर्द रहित तकनीकों और स्नेहपूर्ण व्यवहार से हर मरीज़ का इलाज करते हैं। हमारा नया क्लिनिक सभी आधुनिक सुविधाओं से सुसज्जित है और सातों दिन सुबह 9 से रात 9 बजे तक खुला रहता है।</p>
-      <div class="about-values">
-        <div class="about-val"><b>विश्वसनीयता</b><span>हर इलाज में पारदर्शिता और ईमानदारी</span></div>
-        <div class="about-val"><b>आधुनिक तकनीक</b><span>नवीनतम उपकरणों से सर्वोत्तम उपचार</span></div>
-        <div class="about-val"><b>सौम्य व्यवहार</b><span>मरीज़ की सहजता हमारी पहली प्राथमिकता</span></div>
-        <div class="about-val"><b>समुदाय सेवा</b><span>नीम का थाना और आसपास के गाँवों की सेवा</span></div>
+    <div class="arch">
+      <div class="dental-slider">
+        <img src="img1.jpg" alt="आधुनिक दंत चिकित्सा उपचार">
+        <img src="img2.jpg" alt="विशेषज्ञ दंत चिकित्सक">
+        <img src="img3.jpg" alt="आधुनिक डेंटल क्लिनिक">
+        <img src="img4.jpg" alt="डेंटल उपकरण और देखभाल">
       </div>
     </div>
   </div>
+  <div class="scallop scallop-ivory" style="background:var(--blue-light);"><svg viewBox="0 0 800 22" preserveAspectRatio="none"><path d="M0,0 H800 V10 C 780,22 760,22 740,10 C 720,22 700,22 680,10 C 660,22 640,22 620,10 C 600,22 580,22 560,10 C 540,22 520,22 500,10 C 480,22 460,22 440,10 C 420,22 400,22 380,10 C 360,22 340,22 320,10 C 300,22 280,22 260,10 C 240,22 220,22 200,10 C 180,22 160,22 140,10 C 120,22 100,22 80,10 C 60,22 40,22 20,10 C 10,16 0,10 0,10 Z"/></svg></div>
 </section>
 
-<!-- ===================== LOCATION CHANGE BANNER ===================== -->
-<section class="location-banner" id="location">
-  <div class="location-inner">
-    <div class="location-pin">
-      <svg width="30" height="30" viewBox="0 0 24 24" fill="none"><path d="M12 21s-7-6.1-7-11.2A7 7 0 0 1 19 9.8C19 14.9 12 21 12 21z" stroke="#082623" stroke-width="1.8"/><circle cx="12" cy="9.6" r="2.4" fill="#082623"/></svg>
-    </div>
-    <div>
-      <span class="eyebrow location-eyebrow">स्थान परिवर्तन सूचना</span>
-      <h2>न्यू राजस्थान डेंटल हॉस्पिटल का स्थान बदल गया है</h2>
-      <p><b>गजानंद मोदी सीनियर सेकेंडरी स्कूल खेल स्टेडियम के सामने,</b> संतोषी माता मंदिर के पास, मेन रोड, नीम का थाना (राजस्थान) — अब इसी नए पते पर हमसे मिलें।</p>
-    </div>
-    <a class="btn btn-ghost-ivory" href="https://www.google.com/maps/search/?api=1&query=Rajasthan+Dental+Hospital+Neem+Ka+Thana" target="_blank" rel="noopener">गूगल मैप्स पर देखें →</a>
-  </div>
-</section>
-<div class="scallop scallop-gold" style="background:var(--ivory);"><svg viewBox="0 0 800 22" preserveAspectRatio="none"><path d="M0,0 H800 V0 C 780,12 760,12 740,0 C 720,12 700,12 680,0 C 660,12 640,12 620,0 C 600,12 580,12 560,0 C 540,12 520,12 500,0 C 480,12 460,12 440,0 C 420,12 400,12 380,0 C 360,12 340,12 320,0 C 300,12 280,12 260,0 C 240,12 220,12 200,0 C 180,12 160,12 140,0 C 120,12 100,12 80,0 C 60,12 40,12 20,0 C 10,6 0,0 0,0 Z"/></svg></div>
-
-<!-- ===================== SERVICES ===================== -->
-<section class="services" id="services">
-  <div class="section-head">
-    <span class="eyebrow">हमारी सेवाएँ</span>
-    <h2>स्वस्थ मसूड़े, चमकदार दांत</h2>
-  </div>
-  <div class="services-grid">
-
-    <div class="service-card">
-      <div class="service-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M12 3c-3.3 0-5.5 1.8-5.5 4.9 0 2.5.9 4 1.3 6.7.4 2.4.5 6.4 2.5 6.4 1.7 0 1.5-4.3 1.7-5.7.2-.9.5-1.5 1-1.5s.9.6 1 1.5c.2 1.4.1 5.7 1.7 5.7 2 0 2.1-4 2.5-6.4.4-2.7 1.3-4.2 1.3-6.7C17.5 4.8 15.3 3 12 3z" stroke="#E8C77A" stroke-width="1.5"/></svg></div>
-      <h3>सभी उम्र के लिए दंत चिकित्सा</h3>
-      <p>बच्चों से लेकर बुज़ुर्गों तक — हर उम्र के लिए सुरक्षित व सौम्य इलाज।</p>
-    </div>
-
-    <div class="service-card">
-      <div class="service-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8.5" stroke="#E8C77A" stroke-width="1.5"/><path d="M8 12.5l2.5 2.5L16 9.5" stroke="#E8C77A" stroke-width="1.5"/></svg></div>
-      <h3>दांतों की सफाई और चेकअप</h3>
-      <p>नियमित स्कैलिंग व जांच से मसूड़ों की बीमारियों से बचाव।</p>
-    </div>
-
-    <div class="service-card">
-      <div class="service-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M4 14c2-6 4-9 8-9s6 3 8 9" stroke="#E8C77A" stroke-width="1.5"/><path d="M4 14l1.5 6M20 14l-1.5 6" stroke="#E8C77A" stroke-width="1.5"/></svg></div>
-      <h3>कीड़े वाले दांतों का इलाज</h3>
-      <p>दर्द रहित फिलिंग तकनीक से सड़न को रोककर दांत सुरक्षित रखें।</p>
-    </div>
-
-    <div class="service-card">
-      <div class="service-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M4 9h16M4 15h16" stroke="#E8C77A" stroke-width="1.5"/><circle cx="7" cy="9" r="1.4" fill="#E8C77A"/><circle cx="13" cy="15" r="1.4" fill="#E8C77A"/></svg></div>
-      <h3>ब्रेसिज़ और इनविज़िबल एलाइनर्स</h3>
-      <p>टेढ़े-मेढ़े दांतों को सीधा कर आत्मविश्वास से भरी मुस्कान पाएं।</p>
-    </div>
-
-    <div class="service-card">
-      <div class="service-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M12 4v16M6 8h12M6 16h12" stroke="#E8C77A" stroke-width="1.5"/></svg></div>
-      <h3>रूट कैनाल ट्रीटमेंट (RCT)</h3>
-      <p>गहरी सड़न व दर्द में भी दांत बचाने की आधुनिक तकनीक।</p>
-    </div>
-
-    <div class="service-card">
-      <div class="service-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M12 2l2.5 5.5L20 8l-4 4 1 6-5-3-5 3 1-6-4-4 5.5-.5L12 2z" stroke="#E8C77A" stroke-width="1.3"/></svg></div>
-      <h3>दांतों की सफेदी व कॉस्मेटिक डेंटिस्ट्री</h3>
-      <p>चमकदार, आकर्षक मुस्कान के लिए कॉस्मेटिक उपचार।</p>
-    </div>
-
-    <div class="service-card">
-      <div class="service-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none"><rect x="5" y="10" width="14" height="6" rx="2" stroke="#E8C77A" stroke-width="1.5"/><path d="M12 10V6" stroke="#E8C77A" stroke-width="1.5"/></svg></div>
-      <h3>इम्प्लांट व फिक्स बत्तीसी</h3>
-      <p>टूटे या गायब दांतों की जगह मज़बूत, स्थायी समाधान।</p>
-    </div>
-
-    <div class="service-card">
-      <div class="service-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M4 12h16M4 12c0-3 2-5 5-5M20 12c0 3-2 5-5 5" stroke="#E8C77A" stroke-width="1.5"/></svg></div>
-      <h3>जबड़े का फ्रैक्चर उपचार</h3>
-      <p>चोट या दुर्घटना में जबड़े की टूट-फूट का विशेषज्ञ इलाज।</p>
-    </div>
-
-  </div>
-</section>
-
-<div class="scallop scallop-ivory" style="background:var(--ivory-2);"><svg viewBox="0 0 800 22" preserveAspectRatio="none"><path d="M0,0 H800 V0 C 780,12 760,12 740,0 C 720,12 700,12 680,0 C 660,12 640,12 620,0 C 600,12 580,12 560,0 C 540,12 520,12 500,0 C 480,12 460,12 440,0 C 420,12 400,12 380,0 C 360,12 340,12 320,0 C 300,12 280,12 260,0 C 240,12 220,12 200,0 C 180,12 160,12 140,0 C 120,12 100,12 80,0 C 60,12 40,12 20,0 C 10,6 0,0 0,0 Z"/></svg></div>
-
-<!-- ===================== GALLERY PREVIEW ===================== -->
-<section class="gallery" id="gallery">
-  <div class="section-head">
-    <span class="eyebrow" style="color:var(--maroon)">हमारी गैलरी</span>
-    <h2>क्लिनिक और इलाज की झलक</h2>
-  </div>
-  <div class="gallery-grid">
-    <div class="gallery-item wide">
-      <img src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?w=900&q=80" alt="आधुनिक डेंटल क्लिनिक">
-      <div class="gallery-caption">आधुनिक डेंटल क्लिनिक</div>
-    </div>
-    <div class="gallery-item tall">
-      <img src="https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?w=500&q=80" alt="विशेषज्ञ डॉक्टर">
-      <div class="gallery-caption">विशेषज्ञ डॉक्टर</div>
-    </div>
-    <div class="gallery-item">
-      <img src="https://images.unsplash.com/photo-1571772996211-2912789c9e3b?w=500&q=80" alt="मुस्कान">
-      <div class="gallery-caption">खूबसूरत मुस्कान</div>
-    </div>
-    <div class="gallery-item">
-      <img src="https://images.unsplash.com/photo-1606811841689-23dfddce3e95?w=500&q=80" alt="दंत जांच">
-      <div class="gallery-caption">दंत जांच</div>
-    </div>
-    <div class="gallery-item">
-      <img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=500&q=80" alt="हमारी टीम">
-      <div class="gallery-caption">हमारी टीम</div>
-    </div>
-    <div class="gallery-item wide">
-      <img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=900&q=80" alt="डेंटल टीम">
-      <div class="gallery-caption">हमारी डेंटल टीम</div>
-    </div>
-  </div>
-  <div style="text-align:center;margin-top:40px;">
-    <a class="btn btn-gold" href="gallery.html">📸 पूरी गैलरी देखें →</a>
-  </div>
-</section>
-
-<!-- ===================== DOCTORS ===================== -->
-<section class="doctors" id="doctors">
-  <div class="doctors-inner">
-    <div class="section-head">
-      <span class="eyebrow">हमारी टीम</span>
-      <h2>अनुभवी डॉक्टरों की टीम</h2>
-    </div>
-    <div class="doctor-grid">
-      <div class="doctor-card">
-        <div class="doctor-photo"><img src="assets/doc1.png" alt="डॉ. के. के. यादव"></div>
-        <div>
-          <h3>डॉ. के. के. यादव</h3>
-          <div class="role">सीनियर ओरल एवं डेंटल सर्जन</div>
-          <div class="meta">B.D.S. (Oral &amp; Dental Surgeon) · 15+ वर्षों का अनुभव</div>
-        </div>
-      </div>
-      <div class="doctor-card">
-        <div class="doctor-photo"><img src="assets/doc2.png" alt="डॉ. सोनिया यादव"></div>
-        <div>
-          <h3>डॉ. सोनिया यादव</h3>
-          <div class="role">सीनियर ओरल एवं डेंटल सर्जन</div>
-          <div class="meta">B.D.S. (Oral &amp; Dental Surgeon) · 15+ वर्षों का अनुभव</div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ===================== TRUST STRIP ===================== -->
+<!-- TRUST STRIP -->
 <section class="trust-strip">
   <div class="trust-inner">
     <div class="trust-item"><b>15+</b><span>वर्षों का अनुभव</span></div>
     <div class="trust-item"><b>2</b><span>विशेषज्ञ सर्जन</span></div>
-    <div class="trust-item"><b>8+</b><span>उपचार सुविधाएं</span></div>
+    <div class="trust-item"><b>15+</b><span>उपचार सेवाएं</span></div>
     <div class="trust-item"><b>9–9</b><span>सातों दिन खुला</span></div>
   </div>
 </section>
 
-<!-- ===================== CONTACT ===================== -->
-<section class="contact" id="contact">
+<!-- LOCATION BANNER -->
+<section class="loc-banner" id="location">
+  <div class="loc-inner">
+    <div class="loc-pin">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none"><path d="M12 21s-7-6.1-7-11.2A7 7 0 0 1 19 9.8C19 14.9 12 21 12 21z" stroke="#082623" stroke-width="1.8"/><circle cx="12" cy="9.6" r="2.4" fill="#082623"/></svg>
+    </div>
+    <div>
+      <span class="eyebrow" style="color:var(--gold-300);display:block;margin-bottom:8px;">स्थान परिवर्तन सूचना</span>
+      <h2>राजस्थान डेंटल हॉस्पिटल का नया पता</h2>
+      <p><b>गजानंद मोदी सीनियर सेकेंडरी स्कूल खेल स्टेडियम के सामने,</b> संतोषी माता मंदिर के पास, मेन रोड, नीम का थाना (राजस्थान) — अब इसी नए पते पर हमसे मिलें।</p>
+    </div>
+    <a class="btn btn-ghost-ivory" href="https://www.google.com/maps/search/?api=1&query=Rajasthan+Dental+Hospital+Neem+Ka+Thana" target="_blank" rel="noopener">📍 गूगल मैप्स →</a>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="sec" id="services">
+  <div class="inner">
+    <div class="section-head">
+      <span class="eyebrow">हमारी सेवाएँ</span>
+      <h2>हमारी प्रमुख दंत चिकित्सा सेवाएं</h2>
+      <p>सभी उम्र के मरीज़ों के लिए आधुनिक तकनीक और दर्द रहित उपचार</p>
+    </div>
+    <div class="services-grid">
+      <div class="svc-card">
+        <div class="svc-icon">🦷</div>
+        <h3>General Dental Care</h3>
+        <p>सभी उम्र के लिए सुरक्षित व सौम्य दंत चिकित्सा और नियमित चेकअप।</p>
+        <button onclick="openModal('general')" class="btn-sm">जानें अधिक</button>
+      </div>
+      <div class="svc-card">
+        <div class="svc-icon">🔬</div>
+        <h3>Root Canal (RCT)</h3>
+        <p>गहरी सड़न व दर्द में दांत बचाने की आधुनिक दर्द रहित तकनीक।</p>
+        <button onclick="openModal('rct')" class="btn-sm">जानें अधिक</button>
+      </div>
+      <div class="svc-card">
+        <div class="svc-icon">🏥</div>
+        <h3>Dental Implants</h3>
+        <p>टूटे या गायब दांतों की जगह मज़बूत, स्थायी और प्राकृतिक दिखने वाले इम्प्लांट।</p>
+        <button onclick="openModal('implant')" class="btn-sm">जानें अधिक</button>
+      </div>
+      <div class="svc-card">
+        <div class="svc-icon">😁</div>
+        <h3>Braces &amp; Orthodontics</h3>
+        <p>टेढ़े-मेढ़े दांतों को सीधा कर आत्मविश्वास से भरी मुस्कान पाएं।</p>
+        <button onclick="openModal('braces')" class="btn-sm">जानें अधिक</button>
+      </div>
+      <div class="svc-card">
+        <div class="svc-icon">✨</div>
+        <h3>Invisible Aligners</h3>
+        <p>पारदर्शी और आरामदायक aligners से दांत सीधे करें — बिना metal braces के।</p>
+        <button onclick="openModal('aligners')" class="btn-sm">जानें अधिक</button>
+      </div>
+      <div class="svc-card">
+        <div class="svc-icon">💎</div>
+        <h3>Smile Designing</h3>
+        <p>आपकी मुस्कान को और खूबसूरत बनाने के लिए कस्टम smile makeover।</p>
+        <button onclick="openModal('smile')" class="btn-sm">जानें अधिक</button>
+      </div>
+      <div class="svc-card">
+        <div class="svc-icon">⭐</div>
+        <h3>Teeth Whitening</h3>
+        <p>पीले या दागदार दांतों को चमकदार और सफेद बनाने का सुरक्षित उपचार।</p>
+        <button onclick="openModal('whitening')" class="btn-sm">जानें अधिक</button>
+      </div>
+      <div class="svc-card">
+        <div class="svc-icon">👑</div>
+        <h3>Crowns &amp; Bridges</h3>
+        <p>टूटे या कमज़ोर दांतों पर crown और bridge से मज़बूती और सुंदरता।</p>
+        <button onclick="openModal('crowns')" class="btn-sm">जानें अधिक</button>
+      </div>
+      <div class="svc-card">
+        <div class="svc-icon">🩺</div>
+        <h3>Gum Treatment</h3>
+        <p>मसूड़ों की बीमारी, सूजन और bleeding gums का विशेषज्ञ उपचार।</p>
+        <button onclick="openModal('gum')" class="btn-sm">जानें अधिक</button>
+      </div>
+      <div class="svc-card">
+        <div class="svc-icon">👶</div>
+        <h3>Pediatric Dentistry</h3>
+        <p>बच्चों के दांतों की विशेष देखभाल — सौम्य और बच्चों के अनुकूल उपचार।</p>
+        <button onclick="openModal('pediatric')" class="btn-sm">जानें अधिक</button>
+      </div>
+      <div class="svc-card">
+        <div class="svc-icon">🦴</div>
+        <h3>Wisdom Tooth Removal</h3>
+        <p>अक्ल दाढ़ (wisdom tooth) को दर्द रहित तरीके से निकालने की आधुनिक प्रक्रिया।</p>
+        <button onclick="openModal('wisdom')" class="btn-sm">जानें अधिक</button>
+      </div>
+      <div class="svc-card">
+        <div class="svc-icon">🦷</div>
+        <h3>Dentures</h3>
+        <p>सभी दांत गिरने पर आरामदायक और प्राकृतिक दिखने वाली नकली बत्तीसी।</p>
+        <button onclick="openModal('dentures')" class="btn-sm">जानें अधिक</button>
+      </div>
+      <div class="svc-card">
+        <div class="svc-icon">💫</div>
+        <h3>Cosmetic Dentistry</h3>
+        <p>चमकदार, आकर्षक मुस्कान के लिए संपूर्ण कॉस्मेटिक दंत उपचार।</p>
+        <button onclick="openModal('cosmetic')" class="btn-sm">जानें अधिक</button>
+      </div>
+      <div class="svc-card">
+        <div class="svc-icon">⚕️</div>
+        <h3>Oral Surgery</h3>
+        <p>जबड़े की टूट-फूट, cyst और अन्य oral surgery का विशेषज्ञ इलाज।</p>
+        <button onclick="openModal('surgery')" class="btn-sm">जानें अधिक</button>
+      </div>
+      <div class="svc-card">
+        <div class="svc-icon">📡</div>
+        <h3>Digital X-Ray</h3>
+        <p>Digital dental X-ray और आधुनिक diagnostic facilities से सटीक निदान।</p>
+        <button onclick="openModal('xray')" class="btn-sm">जानें अधिक</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="sec sec-alt" id="features">
+  <div class="inner">
+    <div class="section-head">
+      <span class="eyebrow">हमारी विशेषताएं</span>
+      <h2>RDC क्यों है खास?</h2>
+      <p>हम सिर्फ इलाज नहीं करते — एक बेहतर अनुभव देते हैं</p>
+    </div>
+    <div class="features-grid">
+      <div class="feat-card">
+        <div class="feat-icon">🏨</div>
+        <div>
+          <h3>आधुनिक दंत चिकित्सा सुविधाएं</h3>
+          <p>नए और विस्तृत परिसर में अत्याधुनिक dental equipment और comfortable treatment rooms।</p>
+        </div>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon">👨‍⚕️</div>
+        <div>
+          <h3>अनुभवी दंत चिकित्सक</h3>
+          <p>15+ वर्षों के अनुभव के साथ qualified और trained dental surgeons की टीम।</p>
+        </div>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon">🔭</div>
+        <div>
+          <h3>आधुनिक Diagnostic Facilities</h3>
+          <p>Digital X-ray, OPG और अन्य आधुनिक diagnostic tools से सटीक निदान।</p>
+        </div>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon">👨‍👩‍👧‍👦</div>
+        <div>
+          <h3>सभी उम्र के लिए Dental Care</h3>
+          <p>बच्चों से लेकर बुज़ुर्गों तक — हर उम्र के लिए विशेष और सुरक्षित उपचार।</p>
+        </div>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon">🧼</div>
+        <div>
+          <h3>स्वच्छ एवं Hygienic Environment</h3>
+          <p>सर्वोच्च sterilization standards और infection control protocols का पालन।</p>
+        </div>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon">💝</div>
+        <div>
+          <h3>Patient-Friendly Experience</h3>
+          <p>मरीज़ की सहजता और आराम हमारी पहली प्राथमिकता — दर्द रहित उपचार।</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="sec" id="about">
+  <div class="inner">
+    <div class="about-inner">
+      <div class="about-img-wrap">
+        <img class="about-img-main" src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?w=800&q=80" alt="राजस्थान डेंटल हॉस्पिटल">
+        <div class="about-badge">✦ नया व बड़ा परिसर</div>
+      </div>
+      <div class="about-text">
+        <span class="eyebrow">हमारे बारे में</span>
+        <h2>राजस्थान डेंटल हॉस्पिटल — नीम का थाना का भरोसेमंद नाम</h2>
+        <p>राजस्थान डेंटल हॉस्पिटल (RDC) की स्थापना इस सोच के साथ की गई कि नीम का थाना और आसपास के क्षेत्र के हर व्यक्ति को श्रेष्ठ दंत चिकित्सा मिलनी चाहिए।</p>
+        <p>हम अब एक नए, बड़े और बेहतर सुसज्जित परिसर में आपकी सेवा में उपस्थित हैं। आधुनिक उपकरणों, दर्द रहित तकनीकों और स्नेहपूर्ण व्यवहार से हर मरीज़ का इलाज किया जाता है।</p>
+        <p>हमारा क्लिनिक सातों दिन सुबह 9 से रात 9 बजे तक खुला रहता है।</p>
+        <div class="about-vals">
+          <div class="about-val"><b>विश्वसनीयता</b><span>हर इलाज में पारदर्शिता और ईमानदारी</span></div>
+          <div class="about-val"><b>आधुनिक तकनीक</b><span>नवीनतम उपकरणों से सर्वोत्तम उपचार</span></div>
+          <div class="about-val"><b>सौम्य व्यवहार</b><span>मरीज़ की सहजता हमारी प्राथमिकता</span></div>
+          <div class="about-val"><b>समुदाय सेवा</b><span>नीम का थाना और आसपास के गाँवों की सेवा</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY CHOOSE -->
+<section class="sec sec-dark" id="why">
+  <div class="inner">
+    <div class="section-head">
+      <span class="eyebrow" style="color:var(--gold-300);">Why Choose RDC?</span>
+      <h2 style="color:var(--ivory);">हमें क्यों चुनें?</h2>
+      <p style="color:rgba(250,246,236,.7);">राजस्थान डेंटल हॉस्पिटल — जहाँ आपकी मुस्कान हमारी ज़िम्मेदारी है</p>
+    </div>
+    <div class="why-grid">
+      <div class="why-card">
+        <span class="why-num">15+</span>
+        <h3>वर्षों का अनुभव</h3>
+        <p>Experienced dental care जो आपको सुरक्षित और भरोसेमंद महसूस कराए।</p>
+      </div>
+      <div class="why-card">
+        <span class="why-num">✦</span>
+        <h3>Modern Facilities</h3>
+        <p>नए परिसर में अत्याधुनिक dental equipment और comfortable environment।</p>
+      </div>
+      <div class="why-card">
+        <span class="why-num">15+</span>
+        <h3>Comprehensive Treatments</h3>
+        <p>एक ही छत के नीचे सभी प्रकार की दंत चिकित्सा सेवाएं उपलब्ध।</p>
+      </div>
+      <div class="why-card">
+        <span class="why-num">💝</span>
+        <h3>Patient-Centered Care</h3>
+        <p>हर मरीज़ को व्यक्तिगत ध्यान और दर्द रहित उपचार का अनुभव।</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DOCTORS -->
+<section class="sec sec-alt" id="doctors">
+  <div class="inner">
+    <div class="section-head">
+      <span class="eyebrow">हमारी टीम</span>
+      <h2>Our Dental Specialists</h2>
+      <p>अनुभवी और qualified दंत चिकित्सकों की टीम आपकी सेवा में</p>
+    </div>
+    <div class="doctor-grid">
+      <div class="doctor-card">
+        <div class="doctor-photo"><img src="assets/doc1.png" alt="डॉ. के. के. यादव" onerror="this.src='https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=200&q=80'"></div>
+        <div>
+          <h3>डॉ. के. के. यादव</h3>
+          <div class="role">सीनियर ओरल एवं डेंटल सर्जन</div>
+          <div class="meta">B.D.S. (Oral &amp; Dental Surgeon)<br>15+ वर्षों का अनुभव</div>
+        </div>
+      </div>
+      <div class="doctor-card">
+        <div class="doctor-photo"><img src="assets/doc2.png" alt="डॉ. सोनिया यादव" onerror="this.src='https://images.unsplash.com/photo-1559839734-2b71ea197ec2?w=200&q=80'"></div>
+        <div>
+          <h3>डॉ. सोनिया यादव</h3>
+          <div class="role">सीनियर ओरल एवं डेंटल सर्जन</div>
+          <div class="meta">B.D.S. (Oral &amp; Dental Surgeon)<br>15+ वर्षों का अनुभव</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="sec" id="gallery">
+  <div class="inner">
+    <div class="section-head">
+      <span class="eyebrow">Modern Dental Facilities</span>
+      <h2>हमारी क्लिनिक की झलक</h2>
+      <p>आधुनिक सुविधाओं से सुसज्जित हमारा नया परिसर</p>
+    </div>
+    <div class="gallery-grid">
+      <div class="gal-item wide">
+        <img src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?w=900&q=80" alt="Reception Area">
+        <div class="gal-cap">🏥 Reception &amp; Waiting Area</div>
+      </div>
+      <div class="gal-item">
+        <img src="https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?w=600&q=80" alt="Dental Consultation">
+        <div class="gal-cap">🦷 Dental Consultation</div>
+      </div>
+      <div class="gal-item">
+        <img src="https://images.unsplash.com/photo-1606811841689-23dfddce3e95?w=600&q=80" alt="Modern Dental Chair">
+        <div class="gal-cap">💺 Modern Dental Chair</div>
+      </div>
+      <div class="gal-item">
+        <img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=600&q=80" alt="Treatment Room">
+        <div class="gal-cap">🏨 Treatment Room</div>
+      </div>
+      <div class="gal-item wide">
+        <img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=900&q=80" alt="Modern Dental Equipment">
+        <div class="gal-cap">⚙️ Modern Dental Equipment</div>
+      </div>
+      <div class="gal-item">
+        <img src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=600&q=80" alt="Root Canal Treatment">
+        <div class="gal-cap">🔬 Root Canal Treatment</div>
+      </div>
+      <div class="gal-item">
+        <img src="https://images.unsplash.com/photo-1607613009820-a29f7bb81c04?w=600&q=80" alt="Pediatric Dentistry">
+        <div class="gal-cap">👶 Pediatric Dentistry</div>
+      </div>
+      <div class="gal-item">
+        <img src="https://images.unsplash.com/photo-1559757148-5c350d0d3c56?w=600&q=80" alt="Orthodontic Treatment">
+        <div class="gal-cap">😁 Orthodontic Treatment</div>
+      </div>
+      <div class="gal-item">
+        <img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?w=600&q=80" alt="Smile Makeover">
+        <div class="gal-cap">✨ Smile Makeover</div>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:36px;">
+      <a class="btn btn-teal" href="gallery.html">📸 पूरी गैलरी देखें →</a>
+    </div>
+  </div>
+</section>
+
+<!-- CTA SECTION -->
+<section class="cta-sec">
+  <div class="inner">
+    <h2>अपने दांतों की देखभाल आज से शुरू करें</h2>
+    <p>राजस्थान डेंटल हॉस्पिटल में अपॉइंटमेंट बुक करें और पाएं विशेषज्ञ दंत चिकित्सा — आधुनिक सुविधाओं के साथ।</p>
+    <div class="cta-btns">
+      <a class="btn btn-gold" href="tel:+917737733077">📞 अपॉइंटमेंट बुक करें</a>
+      <a class="btn btn-ghost-ivory" href="tel:+917737733077">📱 कॉल करें — 77377 33077</a>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact-sec" id="contact">
   <div class="contact-inner">
     <div>
-      <span class="eyebrow" style="color:var(--gold-300)">संपर्क सूत्र</span>
+      <span class="eyebrow" style="color:var(--gold-300);display:block;margin-bottom:10px;">संपर्क सूत्र</span>
       <h2>अपनी मुस्कान का ख्याल आज ही रखें</h2>
-      <p>अपॉइंटमेंट के लिए कॉल करें या नीचे दिए पते पर सीधे क्लिनिक पधारें। हमारी टीम आपकी सेवा के लिए तैयार है।</p>
-
+      <p>अपॉइंटमेंट के लिए कॉल करें या नीचे दिए पते पर सीधे क्लिनिक पधारें।</p>
       <div class="contact-detail">
         <div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 21s-7-6.1-7-11.2A7 7 0 0 1 19 9.8C19 14.9 12 21 12 21z" stroke="#E8C77A" stroke-width="1.6"/><circle cx="12" cy="9.6" r="2.2" fill="#E8C77A"/></svg></div>
         <div><b>पता</b><span>गजानंद मोदी सीनियर सेकेंडरी स्कूल खेल स्टेडियम के सामने, संतोषी माता मंदिर के पास, मेन रोड, नीम का थाना (राजस्थान)</span></div>
       </div>
       <div class="contact-detail">
         <div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M4 5c0 8 7 15 15 15l3-4-6-3-2 2c-2-1-4-3-5-5l2-2-3-6-4 3z" stroke="#E8C77A" stroke-width="1.4"/></svg></div>
-        <div><b>फोन</b><span><a href="tel:+917737733077">+91 77377 33077</a></span></div>
+        <div><b>फोन</b><span><a href="tel:+917737733077" style="color:rgba(250,246,236,.85);">+91 77377 33077</a></span></div>
       </div>
       <div class="contact-detail">
         <div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#E8C77A" stroke-width="1.4"/><path d="M12 7v5l3.5 2" stroke="#E8C77A" stroke-width="1.4"/></svg></div>
         <div><b>समय</b><span>सुबह 9:00 बजे से रात 9:00 बजे तक, सातों दिन</span></div>
       </div>
     </div>
-
-    <div class="cta-card">
+    <div class="appt-card">
       <span class="eyebrow">अभी अपॉइंटमेंट लें</span>
       <h3>एक कॉल दूर है आपकी मुस्कान</h3>
       <p>डॉ. के. के. यादव व डॉ. सोनिया यादव से सीधी बात करें।</p>
@@ -865,14 +716,13 @@
       <a class="btn btn-ghost-ivory" href="https://www.google.com/maps/search/?api=1&query=Rajasthan+Dental+Hospital+Neem+Ka+Thana" target="_blank" rel="noopener">📍 दिशा-निर्देश पाएं</a>
     </div>
   </div>
-
-  <div class="footer-bottom">
+  <div style="max-width:1180px;margin:48px auto 0;padding-top:24px;border-top:1px solid rgba(250,246,236,.14);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-family:'Manrope',sans-serif;font-size:.8rem;color:rgba(250,246,236,.5);">
     <span>© राजस्थान डेंटल हॉस्पिटल · नीम का थाना, राजस्थान</span>
     <span>डॉ. के. के. यादव · डॉ. सोनिया यादव</span>
   </div>
 </section>
 
-<!-- ===================== FOOTER ===================== -->
+<!-- FOOTER -->
 <footer class="site-footer">
   <div class="footer-grid">
     <div class="footer-brand">
@@ -880,11 +730,11 @@
         <svg width="32" height="32" viewBox="0 0 48 48" fill="none"><path d="M24 6c-6.5 0-11 3.6-11 9.8 0 4.9 1.7 8 2.6 13.4.8 4.8 1 12.8 4.9 12.8 3.4 0 3-8.7 3.5-11.4.3-1.7 1-2.9 2-2.9s1.7 1.2 2 2.9c.5 2.7.1 11.4 3.5 11.4 3.9 0 4.1-8 4.9-12.8.9-5.4 2.6-8.5 2.6-13.4C35 9.6 30.5 6 24 6z" fill="#0E3D3A" stroke="#C9973F" stroke-width="1.4"/></svg>
         <span style="font-family:'Fraunces',serif;font-weight:600;font-size:1rem;color:var(--ivory);">राजस्थान डेंटल हॉस्पिटल</span>
       </div>
-      <p style="color:rgba(250,246,236,.6);font-size:.88rem;line-height:1.75;max-width:28ch;margin-bottom:22px;">नीम का थाना का सबसे भरोसेमंद डेंटल हॉस्पिटल। 15+ वर्षों से आपकी मुस्कान की देखभाल।</p>
+      <p>नीम का थाना का भरोसेमंद डेंटल हॉस्पिटल। आधुनिक सुविधाओं के साथ संपूर्ण दंत चिकित्सा।</p>
       <div class="footer-social">
-        <a class="social-btn" href="#" aria-label="Facebook"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" stroke="#E8C77A" stroke-width="1.5"/></svg></a>
-        <a class="social-btn" href="#" aria-label="Instagram"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><rect x="2" y="2" width="20" height="20" rx="5" stroke="#E8C77A" stroke-width="1.5"/><circle cx="12" cy="12" r="4" stroke="#E8C77A" stroke-width="1.5"/><circle cx="17.5" cy="6.5" r="1" fill="#E8C77A"/></svg></a>
-        <a class="social-btn" href="https://wa.me/917737733077" aria-label="WhatsApp"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" stroke="#E8C77A" stroke-width="1.5"/></svg></a>
+        <a class="social-btn" href="#" aria-label="Facebook"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" stroke="#E8C77A" stroke-width="1.5"/></svg></a>
+        <a class="social-btn" href="#" aria-label="Instagram"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><rect x="2" y="2" width="20" height="20" rx="5" stroke="#E8C77A" stroke-width="1.5"/><circle cx="12" cy="12" r="4" stroke="#E8C77A" stroke-width="1.5"/><circle cx="17.5" cy="6.5" r="1" fill="#E8C77A"/></svg></a>
+        <a class="social-btn" href="https://wa.me/917737733077" aria-label="WhatsApp"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" stroke="#E8C77A" stroke-width="1.5"/></svg></a>
       </div>
     </div>
     <div class="footer-col">
@@ -892,19 +742,20 @@
       <ul>
         <li><a href="#about">हमारे बारे में</a></li>
         <li><a href="#services">सेवाएँ</a></li>
-        <li><a href="gallery.html">गैलरी</a></li>
+        <li><a href="#doctors">डॉक्टर</a></li>
+        <li><a href="#gallery">गैलरी</a></li>
         <li><a href="#contact">संपर्क</a></li>
-        <li><a href="tel:+917737733077">अपॉइंटमेंट लें</a></li>
       </ul>
     </div>
     <div class="footer-col">
-      <h4>सेवाएँ</h4>
+      <h4>प्रमुख सेवाएँ</h4>
       <ul>
-        <li><a href="#services">दंतों की सफाई</a></li>
-        <li><a href="#services">रूट कैनाल (RCT)</a></li>
-        <li><a href="#services">डेंटल इम्प्लांट</a></li>
-        <li><a href="#services">ब्रेसिज़ और एलाइनर</a></li>
-        <li><a href="#services">कॉस्मेटिक डेंटिस्ट्री</a></li>
+        <li><a href="#services">Root Canal (RCT)</a></li>
+        <li><a href="#services">Dental Implants</a></li>
+        <li><a href="#services">Braces &amp; Aligners</a></li>
+        <li><a href="#services">Smile Designing</a></li>
+        <li><a href="#services">Teeth Whitening</a></li>
+        <li><a href="#services">Pediatric Dentistry</a></li>
       </ul>
     </div>
     <div class="footer-col">
@@ -924,20 +775,45 @@
     </div>
   </div>
   <div class="footer-bar">
-    <span>© 2025 राजस्थान डेंटल हॉस्पिटल · नीम का थाना, राजस्थान</span>
+    <span>© 2025 राजस्थान डेंटल हॉस्पिटल (RDC) · नीम का थाना, राजस्थान</span>
     <span>डॉ. के. के. यादव · डॉ. सोनिया यादव</span>
   </div>
 </footer>
 
 <script>
   const slides = document.querySelectorAll(".dental-slider img");
-  let currentSlide = 0;
-  slides[currentSlide].classList.add("active");
+  let cur = 0;
+  slides[cur].classList.add("active");
   setInterval(() => {
-    slides[currentSlide].classList.remove("active");
-    currentSlide = (currentSlide + 1) % slides.length;
-    slides[currentSlide].classList.add("active");
+    slides[cur].classList.remove("active");
+    cur = (cur + 1) % slides.length;
+    slides[cur].classList.add("active");
   }, 3000);
 </script>
+
+<!-- SERVICE MODAL -->
+<div class="svc-modal-overlay" id="svcOverlay" role="dialog" aria-modal="true" aria-labelledby="svcModalTitle">
+  <div class="svc-modal" id="svcModal">
+    <button class="svc-modal-close" id="svcClose" aria-label="बंद करें">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M18 6 6 18M6 6l12 12" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg>
+    </button>
+    <img class="svc-modal-img" id="svcImg" src="" alt="" onerror="this.style.background='linear-gradient(135deg,#e8f4f8,#c8e6f5)';this.style.objectFit='contain';this.removeAttribute('onerror')">
+    <div class="svc-modal-body">
+      <span class="svc-modal-tag">दंत चिकित्सा सेवा</span>
+      <h2 id="svcModalTitle"></h2>
+      <p class="svc-modal-intro" id="svcIntro"></p>
+      <div id="svcSections"></div>
+      <div class="svc-modal-cta">
+        <p>उपचार की आवश्यकता और प्रक्रिया dental examination के बाद निर्धारित की जाती है।</p>
+        <div class="svc-modal-cta-btns">
+          <a class="btn btn-gold" href="tel:+917737733077">📞 अभी कॉल करें</a>
+          <a class="btn btn-ghost-ivory" href="https://wa.me/917737733077" target="_blank" rel="noopener">💬 WhatsApp करें</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="services-modal.js"></script>
 </body>
 </html>
