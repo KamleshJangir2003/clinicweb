@@ -85,26 +85,30 @@ img{max-width:100%;display:block;}
 
 /* DOCTORS */
 .doctors-section{padding:80px 24px;background:var(--ivory);}
-.doc-card{background:#fff;border-radius:28px;overflow:hidden;box-shadow:0 12px 40px rgba(8,38,35,.1);border:1px solid rgba(14,61,58,.07);display:grid;grid-template-columns:340px 1fr;}
-.doc-card+.doc-card{margin-top:40px;}
-.doc-card.reverse{grid-template-columns:1fr 340px;}
-.doc-img-wrap{position:relative;background:linear-gradient(160deg,var(--teal-800),var(--teal-700));}
-.doc-img-wrap img{width:100%;height:100%;object-fit:cover;object-position:top;min-height:420px;}
-.doc-img-overlay{position:absolute;bottom:0;left:0;right:0;background:linear-gradient(transparent,rgba(8,38,35,.85));padding:28px 24px 20px;}
-.doc-img-overlay .doc-name-overlay{font-family:'Fraunces',serif;font-size:1.3rem;color:#fff;font-weight:600;}
-.doc-img-overlay .doc-role-overlay{font-family:'Manrope',sans-serif;font-size:.72rem;color:var(--gold-300);font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin-top:4px;}
-.doc-body{padding:44px 40px;display:flex;flex-direction:column;justify-content:center;}
-.doc-body .eyebrow{color:var(--maroon);display:block;margin-bottom:10px;}
-.doc-body h2{font-size:clamp(1.5rem,2.5vw,2rem);margin-bottom:6px;}
-.doc-role-tag{font-family:'Manrope',sans-serif;font-size:.8rem;font-weight:700;color:var(--teal-700);background:var(--blue-light);padding:6px 14px;border-radius:999px;display:inline-block;margin-bottom:20px;}
-.doc-body p{color:var(--ink-soft);line-height:1.8;font-size:.96rem;margin-bottom:14px;}
-.doc-info-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:20px 0;}
-.doc-info-item{background:var(--blue-light);border-radius:12px;padding:14px 16px;}
-.doc-info-item .label{font-family:'Manrope',sans-serif;font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--teal-700);margin-bottom:4px;}
-.doc-info-item .value{font-size:.9rem;color:var(--ink);font-weight:600;}
-.doc-specialties{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;}
-.specialty-tag{font-family:'Manrope',sans-serif;font-size:.75rem;font-weight:700;color:var(--teal-800);border:1.5px solid var(--teal-800);padding:5px 12px;border-radius:999px;}
-.doc-cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px;}
+.team-card{background:#fff;border-radius:28px;overflow:hidden;box-shadow:0 12px 40px rgba(8,38,35,.1);border:1px solid rgba(14,61,58,.07);display:grid;grid-template-columns:380px 1fr;}
+.team-img-wrap{position:relative;background:linear-gradient(160deg,var(--teal-800),var(--teal-700));}
+.team-img-wrap img{width:100%;height:100%;object-fit:cover;object-position:top;min-height:100%;display:block;}
+.team-img-overlay{position:absolute;bottom:0;left:0;right:0;background:linear-gradient(transparent,rgba(8,38,35,.9));padding:28px 24px 24px;}
+.team-img-overlay h3{font-family:'Fraunces',serif;font-size:1.1rem;color:var(--gold-300);font-weight:600;margin-bottom:2px;}
+.team-img-overlay span{font-family:'Manrope',sans-serif;font-size:.68rem;color:rgba(250,246,236,.7);font-weight:600;letter-spacing:.08em;text-transform:uppercase;}
+.team-body{padding:44px 40px;display:flex;flex-direction:column;gap:0;overflow-y:auto;}
+.team-body>.eyebrow{color:var(--maroon);display:block;margin-bottom:8px;}
+.team-body>h2{font-size:clamp(1.4rem,2.2vw,1.9rem);margin-bottom:24px;}
+/* tabs */
+.doc-tabs{display:flex;gap:8px;margin-bottom:28px;}
+.doc-tab{font-family:'Manrope',sans-serif;font-size:.82rem;font-weight:700;padding:9px 20px;border-radius:999px;border:2px solid rgba(14,61,58,.15);background:transparent;color:var(--ink-soft);cursor:pointer;transition:all .2s;}
+.doc-tab.active{background:var(--teal-800);color:var(--gold-300);border-color:var(--teal-800);}
+.doc-panel{display:none;}
+.doc-panel.active{display:block;}
+.doc-role-tag{font-family:'Manrope',sans-serif;font-size:.78rem;font-weight:700;color:var(--teal-700);background:var(--blue-light);padding:6px 14px;border-radius:999px;display:inline-block;margin-bottom:16px;}
+.doc-panel p{color:var(--ink-soft);line-height:1.8;font-size:.93rem;margin-bottom:12px;}
+.doc-info-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0;}
+.doc-info-item{background:var(--blue-light);border-radius:12px;padding:12px 14px;}
+.doc-info-item .label{font-family:'Manrope',sans-serif;font-size:.65rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--teal-700);margin-bottom:3px;}
+.doc-info-item .value{font-size:.87rem;color:var(--ink);font-weight:600;}
+.doc-specialties{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px;}
+.specialty-tag{font-family:'Manrope',sans-serif;font-size:.73rem;font-weight:700;color:var(--teal-800);border:1.5px solid var(--teal-800);padding:4px 11px;border-radius:999px;}
+.doc-cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px;}
 
 /* TIMELINE */
 .timeline{position:relative;padding-left:28px;}
@@ -139,10 +143,9 @@ img{max-width:100%;display:block;}
 
 @media(max-width:900px){
   .about-grid{grid-template-columns:1fr;}
-  .doc-card,.doc-card.reverse{grid-template-columns:1fr;}
-  .doc-card.reverse .doc-img-wrap{order:-1;}
-  .doc-img-wrap img{min-height:280px;max-height:320px;}
-  .doc-body{padding:28px 24px;}
+  .team-card{grid-template-columns:1fr;}
+  .team-img-wrap img{min-height:320px;max-height:380px;object-position:top center;}
+  .team-body{padding:28px 24px;}
   .stats-row{grid-template-columns:repeat(2,1fr);}
   .footer-grid{grid-template-columns:1fr 1fr;gap:32px;}
 }
@@ -161,6 +164,229 @@ img{max-width:100%;display:block;}
   .brand-name span{display:none;}
   .doc-cta{flex-direction:column;}
   .doc-cta .btn{justify-content:center;}
+  .doc-tabs{flex-direction:column;}
+}
+
+/* =========================================
+   COMBINED DOCTORS CARD
+========================================= */
+
+.doctors-combined {
+  display: grid;
+  grid-template-columns: 35% 65%;
+  gap: 0;
+  overflow: hidden;
+  align-items: stretch;
+}
+
+
+/* =========================================
+   SINGLE IMAGE
+========================================= */
+
+.doctors-single-image {
+  
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.doctors-single-image .doc-img-wrap {
+  width: 100%;
+  height: 570px;
+
+  position: relative;
+  overflow: hidden;
+
+  border-radius: 150px 150px 35px 35px;
+}
+
+.doctors-single-image .doc-img-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+
+/* =========================================
+   RIGHT SIDE
+========================================= */
+
+.doctors-details {
+  padding: 35px 35px 30px;
+}
+
+
+/* TWO DOCTORS SIDE BY SIDE */
+
+.doctors-two-column {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+}
+
+
+/* =========================================
+   DOCTOR DETAILS
+========================================= */
+
+.doctor-detail {
+  min-width: 0;
+}
+
+.doctor-detail h2 {
+  font-size: 1.55rem;
+  margin: 8px 0 10px;
+}
+
+.doctor-detail p {
+  font-size: .88rem;
+  line-height: 1.7;
+  margin: 15px 0;
+}
+
+
+/* =========================================
+   INFO GRID
+========================================= */
+
+.doctor-detail .doc-info-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 15px;
+}
+
+.doctor-detail .doc-info-item {
+  padding: 11px;
+  border-radius: 10px;
+}
+
+
+/* =========================================
+   SERVICES
+========================================= */
+
+.doctor-services {
+  margin-top: 18px;
+}
+
+.services-title {
+  font-family: 'Manrope', sans-serif;
+  font-size: .7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .1em;
+  color: var(--teal-700);
+  margin-bottom: 9px;
+}
+
+
+/* =========================================
+   CTA
+========================================= */
+
+.doctors-details .doc-cta {
+  margin-top: 28px;
+}
+
+
+/* =========================================
+   DESKTOP DIVIDER BETWEEN DOCTORS
+========================================= */
+
+.doctors-two-column .doctor-detail + .doctor-detail {
+  border-left: 1px solid rgba(0,0,0,.10);
+  padding-left: 28px;
+}
+
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 1000px) {
+
+  .doctors-combined {
+    grid-template-columns: 32% 68%;
+  }
+
+  .doctors-single-image {
+   
+  }
+
+  .doctors-single-image .doc-img-wrap {
+    height: 520px;
+  }
+
+  .doctors-details {
+    padding: 28px;
+  }
+
+  .doctors-two-column {
+    gap: 20px;
+  }
+
+}
+
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 750px) {
+
+  .doctors-combined {
+    grid-template-columns: 1fr;
+  }
+
+  .doctors-single-image {
+    
+  }
+
+  .doctors-single-image .doc-img-wrap {
+    height: 420px;
+    border-radius: 110px 110px 25px 25px;
+  }
+
+  .doctors-details {
+    padding: 25px;
+  }
+
+  .doctors-two-column {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+
+  .doctors-two-column .doctor-detail + .doctor-detail {
+    border-left: none;
+    border-top: 1px solid rgba(0,0,0,.10);
+    padding-left: 0;
+    padding-top: 30px;
+  }
+
+}
+
+
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
+@media (max-width: 480px) {
+
+  .doctors-single-image .doc-img-wrap {
+    height: 360px;
+  }
+
+  .doctors-details {
+    padding: 20px 16px;
+  }
+
+  .doctor-detail .doc-info-grid {
+    grid-template-columns: 1fr;
+  }
+
 }
 </style>
 </head>
@@ -255,131 +481,291 @@ img{max-width:100%;display:block;}
       <p>अनुभव, समर्पण और आधुनिक ज्ञान से लैस हमारी डॉक्टर टीम</p>
     </div>
 
-    <!-- DR. KK YADAV -->
-    <div class="doc-card">
-      <div class="doc-img-wrap">
-        <img src="assets/doc1.png" alt="डॉ. के. के. यादव" onerror="this.src='https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=600&q=80'">
-        <div class="doc-img-overlay">
-          <div class="doc-name-overlay">डॉ. के. के. यादव</div>
-          <div class="doc-role-overlay">Senior Oral &amp; Dental Surgeon</div>
-        </div>
-      </div>
-      <div class="doc-body">
-        <span class="eyebrow">Lead Dental Surgeon</span>
-        <h2>डॉ. के. के. यादव</h2>
-        <span class="doc-role-tag">🦷 सीनियर ओरल एवं डेंटल सर्जन</span>
-        <p>डॉ. के. के. यादव राजस्थान डेंटल हॉस्पिटल के संस्थापक और मुख्य दंत सर्जन हैं। 15+ वर्षों के अनुभव के साथ उन्होंने नीम का थाना और आसपास के हज़ारों मरीज़ों को दर्द रहित और सफल दंत उपचार प्रदान किया है।</p>
-        <p>उनकी विशेषज्ञता Oral Surgery, Dental Implants, Root Canal Treatment और Smile Designing में है। मरीज़ों के प्रति उनका सौम्य व्यवहार और पारदर्शी इलाज उन्हें क्षेत्र का सबसे भरोसेमंद दंत चिकित्सक बनाता है।</p>
+  <!-- BOTH DOCTORS - COMBINED CARD -->
+<div class="doc-card doctors-combined">
 
-        <div class="doc-info-grid">
-          <div class="doc-info-item">
-            <div class="label">योग्यता</div>
-            <div class="value">B.D.S. (Bachelor of Dental Surgery)</div>
-          </div>
-          <div class="doc-info-item">
-            <div class="label">अनुभव</div>
-            <div class="value">15+ वर्ष</div>
-          </div>
-          <div class="doc-info-item">
-            <div class="label">विशेषज्ञता</div>
-            <div class="value">Oral &amp; Dental Surgery</div>
-          </div>
-          <div class="doc-info-item">
-            <div class="label">भाषाएं</div>
-            <div class="value">हिंदी, राजस्थानी, English</div>
-          </div>
+  <!-- LEFT: SINGLE COMMON IMAGE -->
+  <div class="doctors-single-image">
+
+    <div class="doc-img-wrap">
+      <img
+        src="DR.png"
+        alt="डॉ. के. के. यादव एवं डॉ. सोनिया यादव"
+      >
+
+      <div class="doc-img-overlay">
+        <div class="doc-name-overlay">
+          डॉ. के. के. यादव एवं डॉ. सोनिया यादव
         </div>
 
-        <div>
-          <div style="font-family:'Manrope',sans-serif;font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--teal-700);margin-bottom:10px;">विशेष सेवाएं</div>
-          <div class="doc-specialties">
-            <span class="specialty-tag">Dental Implants</span>
-            <span class="specialty-tag">Root Canal (RCT)</span>
-            <span class="specialty-tag">Oral Surgery</span>
-            <span class="specialty-tag">Smile Designing</span>
-            <span class="specialty-tag">Wisdom Tooth Removal</span>
-            <span class="specialty-tag">Crowns &amp; Bridges</span>
-          </div>
-        </div>
-
-        <div style="margin-top:24px;">
-          <div style="font-family:'Manrope',sans-serif;font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--teal-700);margin-bottom:12px;">शैक्षणिक यात्रा</div>
-          <div class="timeline">
-            <div class="tl-item"><b>B.D.S. — Bachelor of Dental Surgery</b><span>Dental College, Rajasthan</span></div>
-            <div class="tl-item"><b>15+ वर्षों की Clinical Practice</b><span>नीम का थाना, राजस्थान</span></div>
-            <div class="tl-item"><b>राजस्थान डेंटल हॉस्पिटल की स्थापना</b><span>नीम का थाना में संपूर्ण दंत सेवा</span></div>
-          </div>
-        </div>
-
-        <div class="doc-cta">
-          <a class="btn btn-gold" href="tel:+917737733077">📞 अपॉइंटमेंट लें</a>
-          <a class="btn btn-teal" href="https://wa.me/917737733077" target="_blank" rel="noopener">💬 WhatsApp करें</a>
+        <div class="doc-role-overlay">
+          Senior Oral &amp; Dental Surgeons
         </div>
       </div>
     </div>
 
-    <!-- DR. SONIA YADAV -->
-    <div class="doc-card reverse" style="margin-top:40px;">
-      <div class="doc-body">
-        <span class="eyebrow">Dental Surgeon</span>
-        <h2>डॉ. सोनिया यादव</h2>
-        <span class="doc-role-tag">🦷 सीनियर ओरल एवं डेंटल सर्जन</span>
-        <p>डॉ. सोनिया यादव राजस्थान डेंटल हॉस्पिटल की सह-संस्थापक और वरिष्ठ दंत सर्जन हैं। उनकी विशेष रुचि Cosmetic Dentistry, Pediatric Dentistry और Orthodontics में है।</p>
-        <p>बच्चों और महिला मरीज़ों के साथ उनका अत्यंत सौम्य और धैर्यपूर्ण व्यवहार उन्हें विशेष रूप से लोकप्रिय बनाता है। वे हर मरीज़ को घर जैसा आरामदायक अनुभव देने में विश्वास रखती हैं।</p>
+  </div>
 
+
+  <!-- RIGHT: BOTH DOCTORS DETAILS -->
+  <div class="doctors-details">
+
+    <div class="doctors-two-column">
+
+      <!-- =========================
+           DR. KK YADAV
+      ========================== -->
+      <div class="doctor-detail">
+
+        <span class="eyebrow">
+          Lead Dental Surgeon
+        </span>
+
+        <h2>
+          डॉ. के. के. यादव
+        </h2>
+
+        <span class="doc-role-tag">
+          🦷 सीनियर ओरल एवं डेंटल सर्जन
+        </span>
+
+        <p>
+          डॉ. के. के. यादव राजस्थान डेंटल हॉस्पिटल के संस्थापक और
+          मुख्य दंत सर्जन हैं। 15+ वर्षों के अनुभव के साथ उन्होंने
+          नीम का थाना और आसपास के हज़ारों मरीज़ों को सफल दंत उपचार
+          प्रदान किया है।
+        </p>
+
+
+        <!-- KK INFO -->
         <div class="doc-info-grid">
+
           <div class="doc-info-item">
-            <div class="label">योग्यता</div>
-            <div class="value">B.D.S. (Bachelor of Dental Surgery)</div>
+            <div class="label">
+              योग्यता
+            </div>
+
+            <div class="value">
+              B.D.S. (Bachelor of Dental Surgery)
+            </div>
           </div>
+
+
           <div class="doc-info-item">
-            <div class="label">अनुभव</div>
-            <div class="value">15+ वर्ष</div>
+            <div class="label">
+              अनुभव
+            </div>
+
+            <div class="value">
+              15+ वर्ष
+            </div>
           </div>
+
+
           <div class="doc-info-item">
-            <div class="label">विशेषज्ञता</div>
-            <div class="value">Cosmetic &amp; Pediatric Dentistry</div>
+            <div class="label">
+              विशेषज्ञता
+            </div>
+
+            <div class="value">
+              Oral &amp; Dental Surgery
+            </div>
           </div>
+
+
           <div class="doc-info-item">
-            <div class="label">भाषाएं</div>
-            <div class="value">हिंदी, राजस्थानी, English</div>
+            <div class="label">
+              भाषाएं
+            </div>
+
+            <div class="value">
+              हिंदी, राजस्थानी, English
+            </div>
           </div>
+
         </div>
 
-        <div>
-          <div style="font-family:'Manrope',sans-serif;font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--teal-700);margin-bottom:10px;">विशेष सेवाएं</div>
+
+        <!-- KK SERVICES -->
+        <div class="doctor-services">
+
+          <div class="services-title">
+            विशेष सेवाएं
+          </div>
+
           <div class="doc-specialties">
-            <span class="specialty-tag">Cosmetic Dentistry</span>
-            <span class="specialty-tag">Pediatric Dentistry</span>
-            <span class="specialty-tag">Teeth Whitening</span>
-            <span class="specialty-tag">Braces &amp; Aligners</span>
-            <span class="specialty-tag">Smile Designing</span>
-            <span class="specialty-tag">Gum Treatment</span>
+
+            <span class="specialty-tag">
+              Dental Implants
+            </span>
+
+            <span class="specialty-tag">
+              Root Canal (RCT)
+            </span>
+
+            <span class="specialty-tag">
+              Oral Surgery
+            </span>
+
+            <span class="specialty-tag">
+              Smile Designing
+            </span>
+
+            <span class="specialty-tag">
+              Wisdom Tooth Removal
+            </span>
+
+            <span class="specialty-tag">
+              Crowns &amp; Bridges
+            </span>
+
           </div>
+
         </div>
 
-        <div style="margin-top:24px;">
-          <div style="font-family:'Manrope',sans-serif;font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--teal-700);margin-bottom:12px;">शैक्षणिक यात्रा</div>
-          <div class="timeline">
-            <div class="tl-item"><b>B.D.S. — Bachelor of Dental Surgery</b><span>Dental College, Rajasthan</span></div>
-            <div class="tl-item"><b>15+ वर्षों की Clinical Practice</b><span>नीम का थाना, राजस्थान</span></div>
-            <div class="tl-item"><b>Cosmetic &amp; Pediatric Dentistry में विशेष प्रशिक्षण</b><span>आधुनिक दंत चिकित्सा तकनीकें</span></div>
+      </div>
+
+
+      <!-- =========================
+           DR. SONIA YADAV
+      ========================== -->
+      <div class="doctor-detail">
+
+        <span class="eyebrow">
+          Dental Surgeon
+        </span>
+
+        <h2>
+          डॉ. सोनिया यादव
+        </h2>
+
+        <span class="doc-role-tag">
+          🦷 सीनियर ओरल एवं डेंटल सर्जन
+        </span>
+
+        <p>
+          डॉ. सोनिया यादव राजस्थान डेंटल हॉस्पिटल की सह-संस्थापक और
+          वरिष्ठ दंत सर्जन हैं। उनकी विशेष रुचि Cosmetic Dentistry,
+          Pediatric Dentistry और Orthodontics में है।
+        </p>
+
+
+        <!-- SONIA INFO -->
+        <div class="doc-info-grid">
+
+          <div class="doc-info-item">
+            <div class="label">
+              योग्यता
+            </div>
+
+            <div class="value">
+              B.D.S. (Bachelor of Dental Surgery)
+            </div>
           </div>
+
+
+          <div class="doc-info-item">
+            <div class="label">
+              अनुभव
+            </div>
+
+            <div class="value">
+              15+ वर्ष
+            </div>
+          </div>
+
+
+          <div class="doc-info-item">
+            <div class="label">
+              विशेषज्ञता
+            </div>
+
+            <div class="value">
+              Cosmetic &amp; Pediatric Dentistry
+            </div>
+          </div>
+
+
+          <div class="doc-info-item">
+            <div class="label">
+              भाषाएं
+            </div>
+
+            <div class="value">
+              हिंदी, राजस्थानी, English
+            </div>
+          </div>
+
         </div>
 
-        <div class="doc-cta">
-          <a class="btn btn-gold" href="tel:+917737733077">📞 अपॉइंटमेंट लें</a>
-          <a class="btn btn-teal" href="https://wa.me/917737733077" target="_blank" rel="noopener">💬 WhatsApp करें</a>
+
+        <!-- SONIA SERVICES -->
+        <div class="doctor-services">
+
+          <div class="services-title">
+            विशेष सेवाएं
+          </div>
+
+          <div class="doc-specialties">
+
+            <span class="specialty-tag">
+              Cosmetic Dentistry
+            </span>
+
+            <span class="specialty-tag">
+              Pediatric Dentistry
+            </span>
+
+            <span class="specialty-tag">
+              Teeth Whitening
+            </span>
+
+            <span class="specialty-tag">
+              Braces &amp; Aligners
+            </span>
+
+            <span class="specialty-tag">
+              Smile Designing
+            </span>
+
+            <span class="specialty-tag">
+              Gum Treatment
+            </span>
+
+          </div>
+
         </div>
+
       </div>
-      <div class="doc-img-wrap">
-        <img src="assets/doc2.png" alt="डॉ. सोनिया यादव" onerror="this.src='https://images.unsplash.com/photo-1559839734-2b71ea197ec2?w=600&q=80'">
-        <div class="doc-img-overlay">
-          <div class="doc-name-overlay">डॉ. सोनिया यादव</div>
-          <div class="doc-role-overlay">Senior Oral &amp; Dental Surgeon</div>
-        </div>
-      </div>
+
     </div>
+
+
+    <!-- COMMON BUTTONS -->
+    <div class="doc-cta">
+
+      <a
+        class="btn btn-gold"
+        href="tel:+917737733077"
+      >
+        📞 अपॉइंटमेंट लें
+      </a>
+
+
+      <a
+        class="btn btn-teal"
+        href="https://wa.me/917737733077"
+        target="_blank"
+        rel="noopener"
+      >
+        💬 WhatsApp करें
+      </a>
+
+    </div>
+
+  </div>
+
+</div>
 
   </div>
 </section>
