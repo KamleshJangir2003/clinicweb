@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>हमारे बारे में — राजस्थान डेंटल हॉस्पिटल</title>
+<link rel="icon" type="image/x-icon" href="favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,72,500;0,72,600;1,72,500&family=Noto+Serif+Devanagari:wght@500;600;700&family=Hind:wght@400;500;600;700&family=Manrope:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ivory:#FAF6EC; --ivory-2:#F1EADA;
+  --teal-900:#082623; --teal-800:#0E3D3A; --teal-700:#154F4A;
+  --gold-500:#C9973F; --gold-300:#E8C77A; --gold-100:#F6E6BF;
+  --maroon:#7A2331; --ink:#1F2622; --ink-soft:#4A5450;
+  --blue:#1a5f7a; --blue-light:#e8f4f8;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{background:#fff;color:var(--ink);font-family:'Hind','Noto Serif Devanagari',sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden;}
+h1,h2,h3{font-family:'Fraunces','Noto Serif Devanagari',serif;font-weight:600;letter-spacing:-0.01em;color:var(--teal-900);}
+.eyebrow{font-family:'Manrope',sans-serif;font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:.72rem;}
+a{color:inherit;text-decoration:none;}
+img{max-width:100%;display:block;}
+
+/* TOPBAR */
+.topbar{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-bottom:1px solid rgba(14,61,58,.1);box-shadow:0 2px 12px rgba(0,0,0,.06);}
+.topbar-inner{max-width:1180px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:14px 24px;}
+.nav-links{display:flex;align-items:center;gap:28px;list-style:none;}
+.nav-links a{font-family:'Manrope',sans-serif;font-weight:600;font-size:.88rem;color:var(--teal-900);letter-spacing:.04em;transition:color .18s;}
+.nav-links a:hover,.nav-links a.active{color:var(--gold-500);}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none;padding:4px;}
+.hamburger span{display:block;width:24px;height:2px;background:var(--teal-900);border-radius:2px;}
+.mobile-nav{display:none;flex-direction:column;background:rgba(255,255,255,.98);border-top:1px solid rgba(14,61,58,.1);padding:12px 24px 20px;}
+.mobile-nav.open{display:flex;}
+.mobile-nav a{font-family:'Manrope',sans-serif;font-weight:600;font-size:.95rem;color:var(--teal-900);padding:12px 0;border-bottom:1px solid rgba(14,61,58,.07);}
+.brand{display:flex;align-items:center;gap:10px;}
+.brand-mark{width:36px;height:36px;flex:none;}
+.brand-name{font-family:'Fraunces','Noto Serif Devanagari',serif;font-weight:600;font-size:1.1rem;color:var(--teal-900);line-height:1.1;}
+.brand-name span{display:block;font-family:'Manrope',sans-serif;font-size:.6rem;letter-spacing:.12em;color:var(--gold-500);font-weight:700;text-transform:uppercase;}
+
+/* BUTTONS */
+.btn{display:inline-flex;align-items:center;gap:8px;font-family:'Manrope',sans-serif;font-weight:700;font-size:.92rem;padding:12px 24px;border-radius:999px;transition:transform .18s,box-shadow .18s;cursor:pointer;border:none;}
+.btn:hover{transform:translateY(-2px);}
+.btn-gold{background:linear-gradient(135deg,var(--gold-300),var(--gold-500));color:var(--teal-900);box-shadow:0 8px 20px rgba(201,151,63,.35);}
+.btn-teal{background:var(--teal-800);color:#fff;box-shadow:0 8px 20px rgba(14,61,58,.3);}
+.btn-ghost-ivory{border:1.5px solid rgba(250,246,236,.5);color:var(--ivory);background:transparent;}
+.topbar-btn-hide{display:inline-flex;}
+
+.inner{max-width:1180px;margin:0 auto;}
+.sec{padding:80px 24px;}
+.sec-alt{background:var(--blue-light);}
+.sec-dark{background:var(--teal-900);color:var(--ivory);}
+.section-head{max-width:640px;margin:0 auto 48px;text-align:center;}
+.section-head .eyebrow{color:var(--maroon);display:block;margin-bottom:10px;}
+.section-head h2{font-size:clamp(1.6rem,3vw,2.3rem);}
+.section-head p{color:var(--ink-soft);margin-top:12px;font-size:.97rem;line-height:1.7;}
+
+/* PAGE HERO */
+.page-hero{background:linear-gradient(135deg,var(--teal-900) 0%,var(--teal-700) 100%);padding:72px 24px 80px;text-align:center;}
+.page-hero .eyebrow{color:var(--gold-300);display:block;margin-bottom:14px;}
+.page-hero h1{color:var(--ivory);font-size:clamp(2rem,4vw,3rem);margin-bottom:16px;}
+.page-hero p{color:rgba(250,246,236,.75);font-size:1rem;max-width:52ch;margin:0 auto;line-height:1.8;}
+.breadcrumb{display:flex;align-items:center;justify-content:center;gap:8px;font-family:'Manrope',sans-serif;font-size:.78rem;color:rgba(250,246,236,.5);margin-bottom:20px;}
+.breadcrumb a{color:var(--gold-300);}
+.breadcrumb span{color:rgba(250,246,236,.35);}
+
+/* ABOUT CLINIC */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;}
+.about-img{width:100%;height:400px;object-fit:cover;border-radius:24px;box-shadow:0 24px 48px -16px rgba(8,38,35,.2);}
+.about-badge{display:inline-block;background:var(--teal-900);color:var(--gold-300);font-family:'Manrope',sans-serif;font-weight:700;font-size:.8rem;padding:10px 20px;border-radius:999px;border:2px solid var(--gold-300);margin-top:20px;}
+.about-text .eyebrow{color:var(--maroon);display:block;margin-bottom:10px;}
+.about-text h2{font-size:clamp(1.6rem,2.8vw,2.2rem);margin-bottom:16px;}
+.about-text p{color:var(--ink-soft);line-height:1.8;margin-bottom:14px;font-size:.97rem;}
+.vals-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:24px;}
+.val-item{background:var(--blue-light);border-radius:14px;padding:16px;border-left:3px solid var(--teal-700);}
+.val-item b{display:block;color:var(--teal-800);font-family:'Manrope',sans-serif;font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px;}
+.val-item span{font-size:.84rem;color:var(--ink-soft);line-height:1.5;}
+
+/* STATS */
+.stats-row{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;text-align:center;}
+.stat-box{background:#fff;border-radius:20px;padding:32px 20px;box-shadow:0 4px 18px rgba(0,0,0,.06);border:1px solid rgba(14,61,58,.07);}
+.stat-box b{font-family:'Fraunces',serif;font-size:2.4rem;color:var(--teal-900);display:block;margin-bottom:6px;}
+.stat-box span{font-family:'Manrope',sans-serif;font-size:.8rem;color:var(--ink-soft);}
+
+/* DOCTORS */
+.doctors-section{padding:80px 24px;background:var(--ivory);}
+.doc-card{background:#fff;border-radius:28px;overflow:hidden;box-shadow:0 12px 40px rgba(8,38,35,.1);border:1px solid rgba(14,61,58,.07);display:grid;grid-template-columns:340px 1fr;}
+.doc-card+.doc-card{margin-top:40px;}
+.doc-card.reverse{grid-template-columns:1fr 340px;}
+.doc-img-wrap{position:relative;background:linear-gradient(160deg,var(--teal-800),var(--teal-700));}
+.doc-img-wrap img{width:100%;height:100%;object-fit:cover;object-position:top;min-height:420px;}
+.doc-img-overlay{position:absolute;bottom:0;left:0;right:0;background:linear-gradient(transparent,rgba(8,38,35,.85));padding:28px 24px 20px;}
+.doc-img-overlay .doc-name-overlay{font-family:'Fraunces',serif;font-size:1.3rem;color:#fff;font-weight:600;}
+.doc-img-overlay .doc-role-overlay{font-family:'Manrope',sans-serif;font-size:.72rem;color:var(--gold-300);font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin-top:4px;}
+.doc-body{padding:44px 40px;display:flex;flex-direction:column;justify-content:center;}
+.doc-body .eyebrow{color:var(--maroon);display:block;margin-bottom:10px;}
+.doc-body h2{font-size:clamp(1.5rem,2.5vw,2rem);margin-bottom:6px;}
+.doc-role-tag{font-family:'Manrope',sans-serif;font-size:.8rem;font-weight:700;color:var(--teal-700);background:var(--blue-light);padding:6px 14px;border-radius:999px;display:inline-block;margin-bottom:20px;}
+.doc-body p{color:var(--ink-soft);line-height:1.8;font-size:.96rem;margin-bottom:14px;}
+.doc-info-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:20px 0;}
+.doc-info-item{background:var(--blue-light);border-radius:12px;padding:14px 16px;}
+.doc-info-item .label{font-family:'Manrope',sans-serif;font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--teal-700);margin-bottom:4px;}
+.doc-info-item .value{font-size:.9rem;color:var(--ink);font-weight:600;}
+.doc-specialties{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;}
+.specialty-tag{font-family:'Manrope',sans-serif;font-size:.75rem;font-weight:700;color:var(--teal-800);border:1.5px solid var(--teal-800);padding:5px 12px;border-radius:999px;}
+.doc-cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px;}
+
+/* TIMELINE */
+.timeline{position:relative;padding-left:28px;}
+.timeline::before{content:'';position:absolute;left:8px;top:6px;bottom:6px;width:2px;background:linear-gradient(var(--gold-300),var(--gold-500));}
+.tl-item{position:relative;margin-bottom:20px;}
+.tl-item::before{content:'';position:absolute;left:-24px;top:6px;width:10px;height:10px;border-radius:50%;background:var(--gold-300);border:2px solid #fff;box-shadow:0 0 0 2px var(--gold-500);}
+.tl-item b{display:block;font-family:'Manrope',sans-serif;font-size:.82rem;font-weight:700;color:var(--teal-800);margin-bottom:2px;}
+.tl-item span{font-size:.85rem;color:var(--ink-soft);}
+
+/* CTA SECTION */
+.cta-sec{background:linear-gradient(135deg,var(--teal-900),var(--teal-700));padding:80px 24px;text-align:center;}
+.cta-sec h2{color:var(--ivory);font-size:clamp(1.8rem,3vw,2.6rem);margin-bottom:14px;}
+.cta-sec p{color:rgba(250,246,236,.75);font-size:1rem;max-width:52ch;margin:0 auto 32px;line-height:1.7;}
+.cta-btns{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;}
+
+/* FOOTER */
+.site-footer{background:var(--teal-900);color:var(--ivory);padding:60px 24px 0;border-top:1px solid rgba(232,199,122,.15);}
+.footer-grid{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:44px;padding-bottom:48px;}
+.footer-brand p{color:rgba(250,246,236,.6);font-size:.87rem;line-height:1.75;margin-bottom:20px;}
+.footer-social{display:flex;gap:10px;}
+.social-btn{width:38px;height:38px;border-radius:50%;background:rgba(232,199,122,.12);border:1px solid rgba(232,199,122,.3);display:flex;align-items:center;justify-content:center;transition:background .2s;}
+.social-btn:hover{background:rgba(232,199,122,.25);}
+.footer-col h4{font-family:'Manrope',sans-serif;font-size:.73rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-300);margin-bottom:16px;}
+.footer-col ul{list-style:none;}
+.footer-col ul li{margin-bottom:9px;}
+.footer-col ul li a{color:rgba(250,246,236,.65);font-size:.88rem;transition:color .18s;}
+.footer-col ul li a:hover{color:var(--gold-300);}
+.footer-contact-item{display:flex;gap:9px;align-items:flex-start;margin-bottom:12px;}
+.footer-contact-item svg{flex:none;margin-top:2px;}
+.footer-contact-item span{color:rgba(250,246,236,.65);font-size:.86rem;line-height:1.5;}
+.footer-bar{max-width:1180px;margin:0 auto;border-top:1px solid rgba(250,246,236,.1);padding:20px 0;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-family:'Manrope',sans-serif;font-size:.76rem;color:rgba(250,246,236,.45);}
+
+@media(max-width:900px){
+  .about-grid{grid-template-columns:1fr;}
+  .doc-card,.doc-card.reverse{grid-template-columns:1fr;}
+  .doc-img-wrap img{min-height:280px;max-height:320px;}
+  .doc-body{padding:28px 24px;}
+  .stats-row{grid-template-columns:repeat(2,1fr);}
+  .footer-grid{grid-template-columns:1fr 1fr;gap:32px;}
+}
+@media(max-width:560px){
+  .page-hero{padding:48px 16px 56px;}
+  .sec{padding:48px 14px;}
+  .doctors-section{padding:48px 14px;}
+  .doc-info-grid{grid-template-columns:1fr;}
+  .vals-grid{grid-template-columns:1fr;}
+  .stats-row{grid-template-columns:1fr 1fr;}
+  .nav-links{display:none;}
+  .hamburger{display:flex;}
+  .topbar-btn-hide{display:none;}
+  .footer-grid{grid-template-columns:1fr;gap:28px;}
+  .footer-bar{flex-direction:column;text-align:center;}
+  .brand-name span{display:none;}
+  .doc-cta{flex-direction:column;}
+  .doc-cta .btn{justify-content:center;}
+}
+</style>
+</head>
+<body>
+
+<!-- TOPBAR -->
+<div class="topbar">
+  <div class="topbar-inner">
+    <a href="index.html" class="brand" style="text-decoration:none;">
+      <svg class="brand-mark" viewBox="0 0 48 48" fill="none">
+        <path d="M24 6c-6.5 0-11 3.6-11 9.8 0 4.9 1.7 8 2.6 13.4.8 4.8 1 12.8 4.9 12.8 3.4 0 3-8.7 3.5-11.4.3-1.7 1-2.9 2-2.9s1.7 1.2 2 2.9c.5 2.7.1 11.4 3.5 11.4 3.9 0 4.1-8 4.9-12.8.9-5.4 2.6-8.5 2.6-13.4C35 9.6 30.5 6 24 6z" fill="#0E3D3A" stroke="#C9973F" stroke-width="1.4"/>
+      </svg>
+      <div class="brand-name">राजस्थान डेंटल हॉस्पिटल<span>Neem Ka Thana, Rajasthan</span></div>
+    </a>
+    <ul class="nav-links">
+      <li><a href="about.html" class="active">हमारे बारे में</a></li>
+      <li><a href="index.html#services">सेवाएँ</a></li>
+      <li><a href="index.html#doctors">डॉक्टर</a></li>
+      <li><a href="gallery.html">गैलरी</a></li>
+      <li><a href="index.html#contact">संपर्क</a></li>
+    </ul>
+    <a class="btn btn-gold topbar-btn-hide" href="tel:+917737733077">📞 77377&nbsp;33077</a>
+    <button class="hamburger" onclick="document.getElementById('mobileNav').classList.toggle('open')" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <nav class="mobile-nav" id="mobileNav">
+    <a href="about.html" onclick="document.getElementById('mobileNav').classList.remove('open')">हमारे बारे में</a>
+    <a href="index.html#services" onclick="document.getElementById('mobileNav').classList.remove('open')">सेवाएँ</a>
+    <a href="index.html#doctors" onclick="document.getElementById('mobileNav').classList.remove('open')">डॉक्टर</a>
+    <a href="gallery.html" onclick="document.getElementById('mobileNav').classList.remove('open')">गैलरी</a>
+    <a href="index.html#contact" onclick="document.getElementById('mobileNav').classList.remove('open')">संपर्क</a>
+    <a class="btn btn-gold" style="margin-top:10px;justify-content:center;" href="tel:+917737733077">📞 77377 33077</a>
+  </nav>
+</div>
+
+<!-- PAGE HERO -->
+<section class="page-hero">
+  <div class="breadcrumb">
+    <a href="index.html">होम</a>
+    <span>›</span>
+    <span style="color:var(--gold-300);">हमारे बारे में</span>
+  </div>
+  <span class="eyebrow">राजस्थान दंत चिकित्सालय (RDC)</span>
+  <h1>हमारे बारे में</h1>
+  <p>नीम का थाना का सबसे भरोसेमंद डेंटल हॉस्पिटल — 15+ वर्षों की सेवा, अनुभवी डॉक्टर और आधुनिक सुविधाएं।</p>
+</section>
+
+<!-- ABOUT CLINIC -->
+<section class="sec">
+  <div class="inner">
+    <div class="about-grid">
+      <div>
+        <img class="about-img" src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?w=800&q=80" alt="राजस्थान डेंटल हॉस्पिटल">
+        <div class="about-badge">✦ नया व बड़ा परिसर — नीम का थाना</div>
+      </div>
+      <div class="about-text">
+        <span class="eyebrow">हमारी कहानी</span>
+        <h2>राजस्थान डेंटल हॉस्पिटल — नीम का थाना का भरोसेमंद नाम</h2>
+        <p>राजस्थान डेंटल हॉस्पिटल (RDC) की स्थापना इस सोच के साथ की गई कि नीम का थाना और आसपास के क्षेत्र के हर व्यक्ति को श्रेष्ठ दंत चिकित्सा मिलनी चाहिए।</p>
+        <p>डॉ. के. के. यादव और डॉ. सोनिया यादव की अनुभवी जोड़ी ने 15+ वर्षों में हज़ारों मरीज़ों का सफल इलाज किया है। हम अब एक नए, बड़े और बेहतर सुसज्जित परिसर में आपकी सेवा में उपस्थित हैं।</p>
+        <p>हमारा क्लिनिक <b>गजानंद मोदी सीनियर सेकेंडरी स्कूल खेल स्टेडियम के सामने, संतोषी माता मंदिर के पास, मेन रोड</b> पर स्थित है — सातों दिन 24x7 खुला।</p>
+        <div class="vals-grid">
+          <div class="val-item"><b>विश्वसनीयता</b><span>हर इलाज में पारदर्शिता और ईमानदारी</span></div>
+          <div class="val-item"><b>आधुनिक तकनीक</b><span>नवीनतम उपकरणों से सर्वोत्तम उपचार</span></div>
+          <div class="val-item"><b>सौम्य व्यवहार</b><span>मरीज़ की सहजता हमारी प्राथमिकता</span></div>
+          <div class="val-item"><b>समुदाय सेवा</b><span>नीम का थाना और आसपास के गाँवों की सेवा</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section class="sec sec-alt" style="padding:60px 24px;">
+  <div class="inner">
+    <div class="stats-row">
+      <div class="stat-box"><b>15+</b><span>वर्षों का अनुभव</span></div>
+      <div class="stat-box"><b>2</b><span>विशेषज्ञ दंत सर्जन</span></div>
+      <div class="stat-box"><b>15+</b><span>दंत चिकित्सा सेवाएं</span></div>
+      <div class="stat-box"><b>24x7</b><span>सातों दिन उपलब्ध</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- DOCTORS SECTION -->
+<section class="doctors-section">
+  <div class="inner">
+    <div class="section-head">
+      <span class="eyebrow">हमारी टीम</span>
+      <h2>हमारे विशेषज्ञ दंत चिकित्सक</h2>
+      <p>अनुभव, समर्पण और आधुनिक ज्ञान से लैस हमारी डॉक्टर टीम</p>
+    </div>
+
+    <!-- DR. KK YADAV -->
+    <div class="doc-card">
+      <div class="doc-img-wrap">
+        <img src="assets/doc1.png" alt="डॉ. के. के. यादव" onerror="this.src='https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=600&q=80'">
+        <div class="doc-img-overlay">
+          <div class="doc-name-overlay">डॉ. के. के. यादव</div>
+          <div class="doc-role-overlay">Senior Oral &amp; Dental Surgeon</div>
+        </div>
+      </div>
+      <div class="doc-body">
+        <span class="eyebrow">Lead Dental Surgeon</span>
+        <h2>डॉ. के. के. यादव</h2>
+        <span class="doc-role-tag">🦷 सीनियर ओरल एवं डेंटल सर्जन</span>
+        <p>डॉ. के. के. यादव राजस्थान डेंटल हॉस्पिटल के संस्थापक और मुख्य दंत सर्जन हैं। 15+ वर्षों के अनुभव के साथ उन्होंने नीम का थाना और आसपास के हज़ारों मरीज़ों को दर्द रहित और सफल दंत उपचार प्रदान किया है।</p>
+        <p>उनकी विशेषज्ञता Oral Surgery, Dental Implants, Root Canal Treatment और Smile Designing में है। मरीज़ों के प्रति उनका सौम्य व्यवहार और पारदर्शी इलाज उन्हें क्षेत्र का सबसे भरोसेमंद दंत चिकित्सक बनाता है।</p>
+
+        <div class="doc-info-grid">
+          <div class="doc-info-item">
+            <div class="label">योग्यता</div>
+            <div class="value">B.D.S. (Bachelor of Dental Surgery)</div>
+          </div>
+          <div class="doc-info-item">
+            <div class="label">अनुभव</div>
+            <div class="value">15+ वर्ष</div>
+          </div>
+          <div class="doc-info-item">
+            <div class="label">विशेषज्ञता</div>
+            <div class="value">Oral &amp; Dental Surgery</div>
+          </div>
+          <div class="doc-info-item">
+            <div class="label">भाषाएं</div>
+            <div class="value">हिंदी, राजस्थानी, English</div>
+          </div>
+        </div>
+
+        <div>
+          <div style="font-family:'Manrope',sans-serif;font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--teal-700);margin-bottom:10px;">विशेष सेवाएं</div>
+          <div class="doc-specialties">
+            <span class="specialty-tag">Dental Implants</span>
+            <span class="specialty-tag">Root Canal (RCT)</span>
+            <span class="specialty-tag">Oral Surgery</span>
+            <span class="specialty-tag">Smile Designing</span>
+            <span class="specialty-tag">Wisdom Tooth Removal</span>
+            <span class="specialty-tag">Crowns &amp; Bridges</span>
+          </div>
+        </div>
+
+        <div style="margin-top:24px;">
+          <div style="font-family:'Manrope',sans-serif;font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--teal-700);margin-bottom:12px;">शैक्षणिक यात्रा</div>
+          <div class="timeline">
+            <div class="tl-item"><b>B.D.S. — Bachelor of Dental Surgery</b><span>Dental College, Rajasthan</span></div>
+            <div class="tl-item"><b>15+ वर्षों की Clinical Practice</b><span>नीम का थाना, राजस्थान</span></div>
+            <div class="tl-item"><b>राजस्थान डेंटल हॉस्पिटल की स्थापना</b><span>नीम का थाना में संपूर्ण दंत सेवा</span></div>
+          </div>
+        </div>
+
+        <div class="doc-cta">
+          <a class="btn btn-gold" href="tel:+917737733077">📞 अपॉइंटमेंट लें</a>
+          <a class="btn btn-teal" href="https://wa.me/917737733077" target="_blank" rel="noopener">💬 WhatsApp करें</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- DR. SONIA YADAV -->
+    <div class="doc-card reverse" style="margin-top:40px;">
+      <div class="doc-body">
+        <span class="eyebrow">Dental Surgeon</span>
+        <h2>डॉ. सोनिया यादव</h2>
+        <span class="doc-role-tag">🦷 सीनियर ओरल एवं डेंटल सर्जन</span>
+        <p>डॉ. सोनिया यादव राजस्थान डेंटल हॉस्पिटल की सह-संस्थापक और वरिष्ठ दंत सर्जन हैं। उनकी विशेष रुचि Cosmetic Dentistry, Pediatric Dentistry और Orthodontics में है।</p>
+        <p>बच्चों और महिला मरीज़ों के साथ उनका अत्यंत सौम्य और धैर्यपूर्ण व्यवहार उन्हें विशेष रूप से लोकप्रिय बनाता है। वे हर मरीज़ को घर जैसा आरामदायक अनुभव देने में विश्वास रखती हैं।</p>
+
+        <div class="doc-info-grid">
+          <div class="doc-info-item">
+            <div class="label">योग्यता</div>
+            <div class="value">B.D.S. (Bachelor of Dental Surgery)</div>
+          </div>
+          <div class="doc-info-item">
+            <div class="label">अनुभव</div>
+            <div class="value">15+ वर्ष</div>
+          </div>
+          <div class="doc-info-item">
+            <div class="label">विशेषज्ञता</div>
+            <div class="value">Cosmetic &amp; Pediatric Dentistry</div>
+          </div>
+          <div class="doc-info-item">
+            <div class="label">भाषाएं</div>
+            <div class="value">हिंदी, राजस्थानी, English</div>
+          </div>
+        </div>
+
+        <div>
+          <div style="font-family:'Manrope',sans-serif;font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--teal-700);margin-bottom:10px;">विशेष सेवाएं</div>
+          <div class="doc-specialties">
+            <span class="specialty-tag">Cosmetic Dentistry</span>
+            <span class="specialty-tag">Pediatric Dentistry</span>
+            <span class="specialty-tag">Teeth Whitening</span>
+            <span class="specialty-tag">Braces &amp; Aligners</span>
+            <span class="specialty-tag">Smile Designing</span>
+            <span class="specialty-tag">Gum Treatment</span>
+          </div>
+        </div>
+
+        <div style="margin-top:24px;">
+          <div style="font-family:'Manrope',sans-serif;font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--teal-700);margin-bottom:12px;">शैक्षणिक यात्रा</div>
+          <div class="timeline">
+            <div class="tl-item"><b>B.D.S. — Bachelor of Dental Surgery</b><span>Dental College, Rajasthan</span></div>
+            <div class="tl-item"><b>15+ वर्षों की Clinical Practice</b><span>नीम का थाना, राजस्थान</span></div>
+            <div class="tl-item"><b>Cosmetic &amp; Pediatric Dentistry में विशेष प्रशिक्षण</b><span>आधुनिक दंत चिकित्सा तकनीकें</span></div>
+          </div>
+        </div>
+
+        <div class="doc-cta">
+          <a class="btn btn-gold" href="tel:+917737733077">📞 अपॉइंटमेंट लें</a>
+          <a class="btn btn-teal" href="https://wa.me/917737733077" target="_blank" rel="noopener">💬 WhatsApp करें</a>
+        </div>
+      </div>
+      <div class="doc-img-wrap">
+        <img src="assets/doc2.png" alt="डॉ. सोनिया यादव" onerror="this.src='https://images.unsplash.com/photo-1559839734-2b71ea197ec2?w=600&q=80'">
+        <div class="doc-img-overlay">
+          <div class="doc-name-overlay">डॉ. सोनिया यादव</div>
+          <div class="doc-role-overlay">Senior Oral &amp; Dental Surgeon</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-sec">
+  <div class="inner">
+    <h2>अपने दांतों की देखभाल आज से शुरू करें</h2>
+    <p>डॉ. के. के. यादव व डॉ. सोनिया यादव से मिलें और पाएं विशेषज्ञ दंत चिकित्सा।</p>
+    <p style="font-family:'Manrope',sans-serif;font-size:.82rem;color:var(--gold-300);font-weight:700;margin-bottom:28px;">📌 अपॉइंटमेंट केवल Call या WhatsApp पर बुक होगी</p>
+    <div class="cta-btns">
+      <a class="btn btn-gold" href="tel:+917737733077">📞 Call करें — 77377 33077</a>
+      <a class="btn btn-ghost-ivory" href="https://wa.me/917737733077" target="_blank" rel="noopener">💬 WhatsApp करें</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="site-footer">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="brand" style="margin-bottom:12px;">
+        <svg width="32" height="32" viewBox="0 0 48 48" fill="none"><path d="M24 6c-6.5 0-11 3.6-11 9.8 0 4.9 1.7 8 2.6 13.4.8 4.8 1 12.8 4.9 12.8 3.4 0 3-8.7 3.5-11.4.3-1.7 1-2.9 2-2.9s1.7 1.2 2 2.9c.5 2.7.1 11.4 3.5 11.4 3.9 0 4.1-8 4.9-12.8.9-5.4 2.6-8.5 2.6-13.4C35 9.6 30.5 6 24 6z" fill="#0E3D3A" stroke="#C9973F" stroke-width="1.4"/></svg>
+        <span style="font-family:'Fraunces',serif;font-weight:600;font-size:1rem;color:var(--ivory);">राजस्थान डेंटल हॉस्पिटल</span>
+      </div>
+      <p>नीम का थाना का भरोसेमंद डेंटल हॉस्पिटल। आधुनिक सुविधाओं के साथ संपूर्ण दंत चिकित्सा।</p>
+      <div class="footer-social">
+        <a class="social-btn" href="https://www.facebook.com/share/1LjY1QKp8Q/" target="_blank" rel="noopener" aria-label="Facebook"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" stroke="#E8C77A" stroke-width="1.5"/></svg></a>
+        <a class="social-btn" href="https://www.instagram.com/ydrkrishna/" target="_blank" rel="noopener" aria-label="Instagram"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><rect x="2" y="2" width="20" height="20" rx="5" stroke="#E8C77A" stroke-width="1.5"/><circle cx="12" cy="12" r="4" stroke="#E8C77A" stroke-width="1.5"/><circle cx="17.5" cy="6.5" r="1" fill="#E8C77A"/></svg></a>
+        <a class="social-btn" href="https://wa.me/917737733077" aria-label="WhatsApp"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" stroke="#E8C77A" stroke-width="1.5"/></svg></a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>त्वरित लिंक</h4>
+      <ul>
+        <li><a href="about.html">हमारे बारे में</a></li>
+        <li><a href="index.html#services">सेवाएँ</a></li>
+        <li><a href="index.html#doctors">डॉक्टर</a></li>
+        <li><a href="gallery.html">गैलरी</a></li>
+        <li><a href="index.html#contact">संपर्क</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>प्रमुख सेवाएँ</h4>
+      <ul>
+        <li><a href="index.html#services">Root Canal (RCT)</a></li>
+        <li><a href="index.html#services">Dental Implants</a></li>
+        <li><a href="index.html#services">Braces &amp; Aligners</a></li>
+        <li><a href="index.html#services">Smile Designing</a></li>
+        <li><a href="index.html#services">Teeth Whitening</a></li>
+        <li><a href="index.html#services">Pediatric Dentistry</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>संपर्क करें</h4>
+      <div class="footer-contact-item">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M12 21s-7-6.1-7-11.2A7 7 0 0 1 19 9.8C19 14.9 12 21 12 21z" stroke="#E8C77A" stroke-width="1.5"/><circle cx="12" cy="9.6" r="2" fill="#E8C77A"/></svg>
+        <span>गजानंद मोदी स्कूल के सामने, मेन रोड, नीम का थाना</span>
+      </div>
+      <div class="footer-contact-item">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M4 5c0 8 7 15 15 15l3-4-6-3-2 2c-2-1-4-3-5-5l2-2-3-6-4 3z" stroke="#E8C77A" stroke-width="1.4"/></svg>
+        <span><a href="tel:+917737733077" style="color:rgba(250,246,236,.65);">+91 77377 33077</a></span>
+      </div>
+      <div class="footer-contact-item">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#E8C77A" stroke-width="1.4"/><path d="M12 7v5l3.5 2" stroke="#E8C77A" stroke-width="1.4"/></svg>
+        <span>24x7, सातों दिन</span>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bar">
+    <span>© 2025 राजस्थान डेंटल हॉस्पिटल (RDC) · नीम का थाना, राजस्थान</span>
+    <span>डॉ. के. के. यादव · डॉ. सोनिया यादव</span>
+  </div>
+</footer>
+
+</body>
+</html>
